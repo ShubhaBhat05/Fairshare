@@ -1,3 +1,4 @@
+
 import {
   Wallet,
   ArrowUpRight,
@@ -11,28 +12,28 @@ const stats = [
     value: '₹12,450',
     description: 'Across all your groups',
     icon: Wallet,
-    color: 'bg-indigo-100 text-indigo-600',
+    color: 'bg-[#F3DDE2] text-[#A61D36]',
   },
   {
     title: 'You Owe',
     value: '₹2,350',
     description: 'Pending payments',
     icon: ArrowUpRight,
-    color: 'bg-rose-100 text-rose-600',
+    color: 'bg-[#F3DDE2] text-[#A61D36]',
   },
   {
     title: 'You Are Owed',
     value: '₹4,800',
     description: 'Others owe you',
     icon: ArrowDownLeft,
-    color: 'bg-emerald-100 text-emerald-600',
+    color: 'bg-[#F3DDE2] text-[#A61D36]',
   },
   {
     title: 'Active Groups',
     value: '4',
     description: 'Groups you participate in',
     icon: Users,
-    color: 'bg-amber-100 text-amber-600',
+    color: 'bg-[#F3DDE2] text-[#A61D36]',
   },
 ]
 
@@ -45,15 +46,15 @@ function Overview() {
         return (
           <div
             key={stat.title}
-            className="min-w-0 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-md sm:p-6"
+            className="min-w-0 rounded-2xl border border-[#E8D9DD] bg-[#FFFDFD] p-5 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-md sm:p-6"
           >
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <p className="text-sm font-medium text-slate-500">
+                <p className="text-sm font-medium text-[#967780]">
                   {stat.title}
                 </p>
 
-                <h3 className="mt-3 break-words text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+                <h3 className="mt-3 break-words text-2xl font-bold tracking-tight text-[#35141C] sm:text-3xl">
                   {stat.value}
                 </h3>
               </div>
@@ -65,7 +66,7 @@ function Overview() {
               </div>
             </div>
 
-            <p className="mt-3 text-xs text-slate-500 sm:text-sm">
+            <p className="mt-3 text-xs text-[#967780] sm:text-sm">
               {stat.description}
             </p>
           </div>

@@ -266,7 +266,8 @@ setTimeout(() => {
     password !== confirmPassword ||
     !passwordHasSpecialChar ||
     passwordContainsName ||
-    !acceptedTerms
+    !acceptedTerms ||
+     isSubmitting
   }
   className={`flex w-full items-center justify-center gap-2 rounded-xl py-3.5 font-semibold text-white shadow-lg transition ${
     !name.trim() ||

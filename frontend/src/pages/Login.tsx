@@ -9,9 +9,10 @@ import {
   Lock,
   ArrowRight,
 } from 'lucide-react'
-
+import { useAuth } from '../context/AuthContext'
 function Login() {
   const navigate = useNavigate()
+  const { login } = useAuth()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
@@ -23,6 +24,11 @@ function Login() {
     alert('Please enter your email and password.')
     return
   }
+
+  login({
+    name: email.split('@')[0],
+    email,
+  })
 
   alert('Login successful! Welcome to SplitSmart.')
   navigate('/')

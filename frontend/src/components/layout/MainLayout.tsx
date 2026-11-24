@@ -18,16 +18,6 @@ import Settings from '../../pages/Settings'
 import Login from '../../pages/Login'
 import Register from '../../pages/Register'
 import ForgotPassword from '../../pages/ForgotPassword'
-function PlaceholderPage({ title }: { title: string }) {
-  return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-8">
-      <h2 className="text-xl font-bold text-slate-900">{title}</h2>
-      <p className="mt-2 text-sm text-slate-500">
-        This section is under development.
-      </p>
-    </div>
-  )
-}
 
 function DashboardPage() {
   return (
@@ -51,25 +41,28 @@ function MainLayout() {
   if (location.pathname === '/register') {
     return <Register />
   }
+
   if (location.pathname === '/forgot-password') {
-  return <ForgotPassword />
-}
+    return <ForgotPassword />
+  }
+
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-[#F8F3F4]">
       <Sidebar
         isOpen={isSidebarOpen}
         onClose={() => setIsSidebarOpen(false)}
       />
 
-      <div className="lg:ml-64">
-        <div className="sticky top-0 z-30 flex items-center gap-3 border-b border-slate-200 bg-white px-4 py-3 lg:hidden">
+      <div className="min-h-screen bg-[#F8F3F4] lg:ml-64">
+        <div className="sticky top-0 z-30 flex items-center gap-3 border-b border-[#E8D9DD] bg-[#FFFDFD] px-4 py-3 lg:hidden">
           <button
             onClick={() => setIsSidebarOpen(true)}
-            className="rounded-lg p-2 text-slate-600 hover:bg-slate-100"
+            className="rounded-lg p-2 text-[#7A2637] hover:bg-[#F3DDE2]"
           >
             <Menu size={20} />
           </button>
-          <span className="font-semibold text-slate-900">
+
+          <span className="font-semibold text-[#262126]">
             Expense Splitter
           </span>
         </div>
