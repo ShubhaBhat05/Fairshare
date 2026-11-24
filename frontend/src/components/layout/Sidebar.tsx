@@ -1,5 +1,6 @@
 
 import { NavLink } from 'react-router-dom'
+import { useState } from 'react'
 import {
   LayoutDashboard,
   Users,
@@ -11,8 +12,10 @@ import {
   Settings,
   Wallet,
   X,
+  LogOut,
 } from 'lucide-react'
-
+import { useNavigate } from 'react-router-dom'
+import { useAuth } from '../../context/AuthContext'
 type SidebarProps = {
   isOpen: boolean
   onClose: () => void
@@ -28,6 +31,14 @@ const navigation = [
 ]
 
 function Sidebar({ isOpen, onClose }: SidebarProps) {
+  const navigate = useNavigate()
+  const { logout } = useAuth()
+const handleLogout = () => {
+  logout()
+  onClose()
+  navigate('/login')
+}
+const [profileMenuOpen, setProfileMenuOpen] = useState(false)
   return (
     <>
       {isOpen && (
@@ -38,18 +49,18 @@ function Sidebar({ isOpen, onClose }: SidebarProps) {
       )}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex h-screen w-64 flex-col border-r border-slate-200 bg-white transition-transform duration-300 lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-50 flex h-screen w-64 flex-col border-r border-[#4A1820] bg-[#3B0710] transition-transform duration-300 lg:translate-x-0 ${
           isOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
         <div className="flex h-20 items-center justify-between border-b border-slate-100 px-6">
           <div className="flex items-center gap-3">
-            <div className="rounded-xl bg-indigo-600 p-2.5 text-white">
+            <div className="rounded-xl bg-[#D7263D] p-2.5 text-white">
               <Wallet size={22} />
             </div>
             <div>
-              <h1 className="text-lg font-bold text-slate-900">Splitwise</h1>
-              <p className="text-xs text-slate-400">Expense Manager</p>
+              <h1 className="text-lg font-bold text-white">Splitwise</h1>
+              <p className="text-xs text-[#C99DA5]">Expense Manager</p>
             </div>
           </div>
 
@@ -63,7 +74,7 @@ function Sidebar({ isOpen, onClose }: SidebarProps) {
         </div>
 
         <nav className="flex-1 space-y-1 overflow-y-auto px-4 py-6">
-          <p className="mb-3 px-3 text-xs font-semibold uppercase tracking-wider text-slate-400">
+          <p className="mb-3 px-3 text-xs font-semibold uppercase tracking-wider text-[#C99DA5]">
             Workspace
           </p>
 
@@ -78,8 +89,8 @@ function Sidebar({ isOpen, onClose }: SidebarProps) {
                 className={({ isActive }) =>
                   `flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition ${
                     isActive
-                      ? 'bg-indigo-50 text-indigo-700'
-                      : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+  ? 'bg-[#651522] text-white border-l-4 border-[#D7263D]'
+  : 'text-[#E8CDD2] hover:bg-[#50111C] hover:text-white'
                   }`
                 }
               >
@@ -91,52 +102,55 @@ function Sidebar({ isOpen, onClose }: SidebarProps) {
         </nav>
 
         <div className="space-y-1 border-t border-slate-100 px-4 py-4">
-          <NavLink
-            to="/notifications"
-            onClick={onClose}
-            className={({ isActive }) =>
-              `flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition ${
-                isActive
-                  ? 'bg-indigo-50 text-indigo-700'
-                  : 'text-slate-600 hover:bg-slate-50'
-              }`
-            }
-          >
-            <Bell size={19} />
-            Notifications
-          </NavLink>
 
-          <NavLink
-            to="/settings"
-            onClick={onClose}
-            className={({ isActive }) =>
-              `flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition ${
-                isActive
-                  ? 'bg-indigo-50 text-indigo-700'
-                  : 'text-slate-600 hover:bg-slate-50'
-              }`
-            }
-          >
-            <Settings size={19} />
-            Settings
-          </NavLink>
+
         </div>
 
-        <div className="border-t border-slate-100 p-4">
-          <div className="flex items-center gap-3 rounded-xl p-2">
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-indigo-100 font-semibold text-indigo-700">
-              S
-            </div>
-            <div className="min-w-0">
-              <p className="truncate text-sm font-semibold text-slate-900">
-                Student
-              </p>
-              <p className="truncate text-xs text-slate-500">
-                Personal account
-              </p>
-            </div>
-          </div>
-        </div>
+       <div className="relative border-t border-slate-100 p-4">
+  <button
+    onClick={() => setProfileMenuOpen(!profileMenuOpen)}
+    className="flex w-full items-center gap-3 rounded-xl p-2 text-left transition hover:bg-slate-50"
+  >
+    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#D7263D] font-semibold text-white">
+      S
+    </div>
+
+    <div className="min-w-0 flex-1">
+      <p className="text-sm font-semibold text-white">
+        Student
+      </p>
+      <p className="truncate text-xs text-[#C99DA5]">
+        Personal account
+      </p>
+    </div>
+  </button>
+
+  {profileMenuOpen && (
+    <div className="absolute bottom-full left-3 right-3 mb-2 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl">
+      <button
+        onClick={() => {
+          setProfileMenuOpen(false)
+          onClose()
+          navigate('/settings')
+        }}
+        className="flex w-full items-center gap-3 px-4 py-3 text-sm text-slate-700 transition hover:bg-slate-50"
+      >
+        <Settings size={18} />
+        Settings
+      </button>
+
+      <div className="border-t border-slate-100" />
+
+      <button
+        onClick={handleLogout}
+        className="flex w-full items-center gap-3 px-4 py-3 text-sm text-red-600 transition hover:bg-red-50"
+      >
+        <LogOut size={18} />
+        Log out
+      </button>
+    </div>
+  )}
+</div>
       </aside>
     </>
   )

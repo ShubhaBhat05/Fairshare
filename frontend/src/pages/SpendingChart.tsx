@@ -1,3 +1,4 @@
+
 import {
   ResponsiveContainer,
   BarChart,
@@ -25,12 +26,12 @@ const spendingData = [
 
 function SpendingChart() {
   return (
-    <section className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+    <section className="mt-8 rounded-2xl border border-[#E8D9DD] bg-[#FFFDFD] p-6 shadow-sm">
       <div className="mb-6">
-        <h3 className="text-lg font-semibold text-slate-900">
+        <h3 className="text-lg font-semibold text-[#35141C]">
           Monthly Spending
         </h3>
-        <p className="mt-1 text-sm text-slate-500">
+        <p className="mt-1 text-sm text-[#967780]">
           Your shared expenses throughout the year
         </p>
       </div>
@@ -38,19 +39,23 @@ function SpendingChart() {
       <div className="h-72 w-full">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={spendingData}>
-            <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
+            <CartesianGrid
+              strokeDasharray="3 3"
+              vertical={false}
+              stroke="#E8D9DD"
+            />
 
             <XAxis
               dataKey="month"
               axisLine={false}
               tickLine={false}
-              tick={{ fill: '#64748b', fontSize: 12 }}
+              tick={{ fill: '#967780', fontSize: 12 }}
             />
 
             <YAxis
               axisLine={false}
               tickLine={false}
-              tick={{ fill: '#64748b', fontSize: 12 }}
+              tick={{ fill: '#967780', fontSize: 12 }}
               tickFormatter={(value) => `₹${value / 1000}k`}
             />
 
@@ -58,14 +63,16 @@ function SpendingChart() {
               formatter={(value) => [`₹${value}`, 'Spending']}
               contentStyle={{
                 borderRadius: '12px',
-                border: '1px solid #e2e8f0',
-                boxShadow: '0 4px 12px rgba(0,0,0,0.05)',
+                border: '1px solid #E8D9DD',
+                backgroundColor: '#FFFDFD',
+                color: '#35141C',
+                boxShadow: '0 4px 12px rgba(122,38,55,0.08)',
               }}
             />
 
             <Bar
               dataKey="amount"
-              fill="#6366f1"
+              fill="#A61D36"
               radius={[6, 6, 0, 0]}
               maxBarSize={42}
             />

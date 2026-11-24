@@ -140,52 +140,52 @@ function Expenses() {
     <div className="space-y-6">
       {/* Page Header */}
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">
+        <h1 className="text-2xl font-bold text-[#35141C]">
           Expenses
         </h1>
-        <p className="mt-1 text-sm text-slate-500">
+        <p className="mt-1 text-sm text-[#967780]">
           Track and manage all your group expenses.
         </p>
       </div>
 
       {/* Summary Cards */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div className="rounded-2xl border border-[#E8D9DD] bg-[#FFFDFD] p-5 shadow-sm">
           <div className="flex items-center gap-3">
-            <div className="rounded-xl bg-indigo-50 p-3 text-indigo-600">
+            <div className="rounded-xl bg-[#F3DDE2] p-3 text-[#A61D36]">
               <Receipt size={20} />
             </div>
             <div>
-              <p className="text-sm text-slate-500">Total Recorded</p>
-              <h2 className="text-xl font-bold text-slate-900">
+              <p className="text-sm text-[#967780]">Total Recorded</p>
+              <h2 className="text-xl font-bold text-[#35141C]">
                 ₹{totalExpenses.toLocaleString('en-IN')}
               </h2>
             </div>
           </div>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div className="rounded-2xl border border-[#E8D9DD] bg-[#FFFDFD] p-5 shadow-sm">
           <div className="flex items-center gap-3">
-            <div className="rounded-xl bg-emerald-50 p-3 text-emerald-600">
+            <div className="rounded-xl bg-[#F3DDE2] p-3 text-[#A61D36]">
               <ArrowDownLeft size={20} />
             </div>
             <div>
-              <p className="text-sm text-slate-500">You Paid</p>
-              <h2 className="text-xl font-bold text-emerald-600">
+              <p className="text-sm text-[#967780]">You Paid</p>
+              <h2 className="text-xl font-bold text-[#A61D36]">
                 ₹{youPaid.toLocaleString('en-IN')}
               </h2>
             </div>
           </div>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div className="rounded-2xl border border-[#E8D9DD] bg-[#FFFDFD] p-5 shadow-sm">
           <div className="flex items-center gap-3">
-            <div className="rounded-xl bg-rose-50 p-3 text-rose-600">
+            <div className="rounded-xl bg-[#F3DDE2] p-3 text-[#A61D36]">
               <ArrowUpRight size={20} />
             </div>
             <div>
-              <p className="text-sm text-slate-500">You Owe</p>
-              <h2 className="text-xl font-bold text-rose-600">
+              <p className="text-sm text-[#967780]">You Owe</p>
+              <h2 className="text-xl font-bold text-[#A61D36]">
                 ₹{youOwe.toLocaleString('en-IN')}
               </h2>
             </div>
@@ -194,20 +194,20 @@ function Expenses() {
       </div>
 
       {/* Filters */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+      <div className="rounded-2xl border border-[#E8D9DD] bg-[#FFFDFD] p-4 shadow-sm">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
           {/* Search */}
           <div className="relative flex-1">
             <Search
               size={18}
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
+              className="absolute left-3 top-1/2 -translate-y-1/2 text-[#967780]"
             />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search expenses..."
-              className="w-full rounded-xl border border-slate-200 py-3 pl-10 pr-4 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+              className="w-full rounded-xl border border-[#E8D9DD] bg-[#FFFDFD] py-3 pl-10 pr-4 text-[#35141C] outline-none transition focus:border-[#A61D36] focus:ring-2 focus:ring-[#F3DDE2]"
             />
           </div>
 
@@ -215,7 +215,7 @@ function Expenses() {
           <select
             value={groupFilter}
             onChange={(e) => setGroupFilter(e.target.value)}
-            className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-indigo-500"
+            className="rounded-xl border border-[#E8D9DD] bg-[#FFFDFD] px-4 py-3 text-sm text-[#35141C] outline-none transition focus:border-[#A61D36]"
           >
             <option>All Groups</option>
             <option>Weekend Trip</option>
@@ -232,8 +232,8 @@ function Expenses() {
               onClick={() => setFilter(option)}
               className={`rounded-full px-4 py-2 text-sm font-medium transition ${
                 filter === option
-                  ? 'bg-indigo-600 text-white'
-                  : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                  ? 'bg-[#A61D36] text-white'
+                  : 'border border-[#E8D9DD] bg-[#FFFDFD] text-[#765C63] hover:bg-[#F3DDE2]'
               }`}
             >
               {option}
@@ -243,11 +243,11 @@ function Expenses() {
       </div>
 
       {/* Expense List */}
-      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-        <div className="border-b border-slate-100 px-5 py-4">
+      <div className="overflow-hidden rounded-2xl border border-[#E8D9DD] bg-[#FFFDFD] shadow-sm">
+        <div className="border-b border-[#E8D9DD] px-5 py-4">
           <div className="flex items-center gap-2">
-            <SlidersHorizontal size={18} className="text-indigo-600" />
-            <h2 className="font-semibold text-slate-900">
+            <SlidersHorizontal size={18} className="text-[#A61D36]" />
+            <h2 className="font-semibold text-[#35141C]">
               Expense History
             </h2>
           </div>
@@ -255,32 +255,32 @@ function Expenses() {
 
         {filteredExpenses.length === 0 ? (
           <div className="p-12 text-center">
-            <Receipt size={40} className="mx-auto text-slate-300" />
-            <h3 className="mt-3 font-semibold text-slate-700">
+            <Receipt size={40} className="mx-auto text-[#D8BFC5]" />
+            <h3 className="mt-3 font-semibold text-[#35141C]">
               No expenses found
             </h3>
-            <p className="mt-1 text-sm text-slate-500">
+            <p className="mt-1 text-sm text-[#967780]">
               Try changing your search or filters.
             </p>
           </div>
         ) : (
-          <div className="divide-y divide-slate-100">
+          <div className="divide-y divide-[#E8D9DD]">
             {filteredExpenses.map((expense) => (
               <div
                 key={expense.id}
-                className="flex flex-col gap-3 px-5 py-4 transition hover:bg-slate-50 sm:flex-row sm:items-center sm:justify-between"
+                className="flex flex-col gap-3 px-5 py-4 transition hover:bg-[#FAF3F5] sm:flex-row sm:items-center sm:justify-between"
               >
                 <div className="flex items-center gap-3">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F3DDE2] text-[#A61D36]">
                     <Receipt size={20} />
                   </div>
 
                   <div>
-                    <h3 className="font-semibold text-slate-900">
+                    <h3 className="font-semibold text-[#35141C]">
                       {expense.title}
                     </h3>
 
-                    <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                    <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-[#967780]">
                       <span>{expense.group}</span>
                       <span>•</span>
                       <span>{expense.category}</span>
@@ -295,10 +295,10 @@ function Expenses() {
 
                 <div className="flex items-center justify-between gap-4 sm:justify-end">
                   <div className="text-right">
-                    <p className="font-bold text-slate-900">
+                    <p className="font-bold text-[#35141C]">
                       ₹{expense.amount.toLocaleString('en-IN')}
                     </p>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-[#967780]">
                       Paid by {expense.paidBy}
                     </p>
                   </div>
@@ -306,8 +306,8 @@ function Expenses() {
                   <span
                     className={`rounded-full px-3 py-1.5 text-xs font-semibold ${
                       expense.status === 'You paid'
-                        ? 'bg-emerald-50 text-emerald-700'
-                        : 'bg-rose-50 text-rose-700'
+                        ? 'bg-[#F3DDE2] text-[#7A2637]'
+                        : 'bg-[#F3DDE2] text-[#A61D36]'
                     }`}
                   >
                     {expense.status}
@@ -319,7 +319,7 @@ function Expenses() {
         )}
       </div>
 
-      <p className="text-xs text-slate-400">
+      <p className="text-xs text-[#967780]">
         Demo data — expenses will be connected to your backend later.
       </p>
     </div>

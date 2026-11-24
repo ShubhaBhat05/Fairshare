@@ -130,58 +130,62 @@ function Balances() {
     <div className="space-y-6">
       {/* Header */}
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">Balances</h1>
-        <p className="mt-1 text-sm text-slate-500">
+        <h1 className="text-2xl font-bold text-[#35141C]">
+          Balances
+        </h1>
+        <p className="mt-1 text-sm text-[#967780]">
           See who owes whom and track group settlements.
         </p>
       </div>
 
       {/* Summary */}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div className="rounded-2xl border border-[#E8D9DD] bg-[#FFFDFD] p-5 shadow-sm">
           <div className="flex items-center gap-3">
-            <div className="rounded-xl bg-rose-50 p-3 text-rose-600">
+            <div className="rounded-xl bg-[#F3DDE2] p-3 text-[#A61D36]">
               <ArrowUpRight size={20} />
             </div>
             <div>
-              <p className="text-sm text-slate-500">You Owe</p>
-              <p className="mt-1 text-xl font-bold text-rose-600">
+              <p className="text-sm text-[#967780]">You Owe</p>
+              <p className="mt-1 text-xl font-bold text-[#A61D36]">
                 {formatAmount(youOwe)}
               </p>
             </div>
           </div>
-          <p className="mt-3 text-xs text-slate-400">
+          <p className="mt-3 text-xs text-[#967780]">
             Your outstanding debts
           </p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div className="rounded-2xl border border-[#E8D9DD] bg-[#FFFDFD] p-5 shadow-sm">
           <div className="flex items-center gap-3">
-            <div className="rounded-xl bg-emerald-50 p-3 text-emerald-600">
+            <div className="rounded-xl bg-[#F3DDE2] p-3 text-[#A61D36]">
               <ArrowDownLeft size={20} />
             </div>
             <div>
-              <p className="text-sm text-slate-500">You Are Owed</p>
-              <p className="mt-1 text-xl font-bold text-emerald-600">
+              <p className="text-sm text-[#967780]">You Are Owed</p>
+              <p className="mt-1 text-xl font-bold text-[#A61D36]">
                 {formatAmount(youAreOwed)}
               </p>
             </div>
           </div>
-          <p className="mt-3 text-xs text-slate-400">
+          <p className="mt-3 text-xs text-[#967780]">
             Money others owe you
           </p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div className="rounded-2xl border border-[#E8D9DD] bg-[#FFFDFD] p-5 shadow-sm">
           <div className="flex items-center gap-3">
-            <div className="rounded-xl bg-indigo-50 p-3 text-indigo-600">
+            <div className="rounded-xl bg-[#F3DDE2] p-3 text-[#A61D36]">
               <Wallet size={20} />
             </div>
             <div>
-              <p className="text-sm text-slate-500">Net Balance</p>
+              <p className="text-sm text-[#967780]">Net Balance</p>
               <p
                 className={`mt-1 text-xl font-bold ${
-                  netBalance >= 0 ? 'text-emerald-600' : 'text-rose-600'
+                  netBalance >= 0
+                    ? 'text-[#A61D36]'
+                    : 'text-[#A61D36]'
                 }`}
               >
                 {netBalance >= 0 ? '+' : '-'}
@@ -189,64 +193,52 @@ function Balances() {
               </p>
             </div>
           </div>
-          <p className="mt-3 text-xs text-slate-400">
+          <p className="mt-3 text-xs text-[#967780]">
             Overall balance across groups
           </p>
         </div>
       </div>
 
       {/* Individual Balances */}
-      <div className="rounded-2xl border border-slate-200 bg-white shadow-sm">
-        <div className="border-b border-slate-100 px-5 py-4">
-          <h2 className="font-semibold text-slate-900">
+      <div className="rounded-2xl border border-[#E8D9DD] bg-[#FFFDFD] shadow-sm">
+        <div className="border-b border-[#E8D9DD] px-5 py-4">
+          <h2 className="font-semibold text-[#35141C]">
             Individual Balances
           </h2>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-[#967780]">
             Your outstanding balances with group members.
           </p>
         </div>
 
-        <div className="divide-y divide-slate-100">
+        <div className="divide-y divide-[#E8D9DD]">
           {balanceItems.map((item) => (
             <div
               key={item.id}
               className="flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-center sm:justify-between"
             >
               <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-full bg-indigo-100 font-semibold text-indigo-700">
+                <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#F3DDE2] font-semibold text-[#A61D36]">
                   {item.avatar}
                 </div>
                 <div>
-                  <h3 className="font-semibold text-slate-900">
+                  <h3 className="font-semibold text-[#35141C]">
                     {item.name}
                   </h3>
-                  <p className="text-xs text-slate-500">{item.group}</p>
+                  <p className="text-xs text-[#967780]">{item.group}</p>
                 </div>
               </div>
 
               <div className="flex items-center justify-between sm:justify-end sm:gap-4">
                 <div className="text-right">
-                  <p
-                    className={`text-sm font-semibold ${
-                      item.type === 'owe'
-                        ? 'text-rose-600'
-                        : 'text-emerald-600'
-                    }`}
-                  >
+                  <p className="text-sm font-semibold text-[#A61D36]">
                     {item.type === 'owe' ? 'You owe' : 'Owes you'}
                   </p>
-                  <p className="font-bold text-slate-900">
+                  <p className="font-bold text-[#35141C]">
                     {formatAmount(item.amount)}
                   </p>
                 </div>
 
-                <div
-                  className={`rounded-xl p-2 ${
-                    item.type === 'owe'
-                      ? 'bg-rose-50 text-rose-600'
-                      : 'bg-emerald-50 text-emerald-600'
-                  }`}
-                >
+                <div className="rounded-xl bg-[#F3DDE2] p-2 text-[#A61D36]">
                   {item.type === 'owe' ? (
                     <ArrowUpRight size={20} />
                   ) : (
@@ -260,14 +252,14 @@ function Balances() {
       </div>
 
       {/* Settlement History */}
-      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-        <div className="border-b border-slate-100 px-5 py-4">
+      <div className="overflow-hidden rounded-2xl border border-[#E8D9DD] bg-[#FFFDFD] shadow-sm">
+        <div className="border-b border-[#E8D9DD] px-5 py-4">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h2 className="font-semibold text-slate-900">
+              <h2 className="font-semibold text-[#35141C]">
                 Settlement History
               </h2>
-              <p className="mt-1 text-sm text-slate-500">
+              <p className="mt-1 text-sm text-[#967780]">
                 Track payments between group members.
               </p>
             </div>
@@ -279,8 +271,8 @@ function Balances() {
                   onClick={() => setActiveFilter(filter)}
                   className={`rounded-full px-3 py-2 text-xs font-medium transition ${
                     activeFilter === filter
-                      ? 'bg-indigo-600 text-white'
-                      : 'border border-slate-200 text-slate-600 hover:bg-slate-50'
+                      ? 'bg-[#A61D36] text-white'
+                      : 'border border-[#E8D9DD] bg-[#FFFDFD] text-[#765C63] hover:bg-[#F3DDE2]'
                   }`}
                 >
                   {filter}
@@ -292,13 +284,13 @@ function Balances() {
 
         {filteredSettlements.length === 0 ? (
           <div className="p-10 text-center">
-            <Clock size={36} className="mx-auto text-slate-300" />
-            <p className="mt-3 font-medium text-slate-700">
+            <Clock size={36} className="mx-auto text-[#D8BFC5]" />
+            <p className="mt-3 font-medium text-[#765C63]">
               No settlements found
             </p>
           </div>
         ) : (
-          <div className="divide-y divide-slate-100">
+          <div className="divide-y divide-[#E8D9DD]">
             {filteredSettlements.map((settlement) => (
               <div
                 key={settlement.id}
@@ -306,29 +298,29 @@ function Balances() {
               >
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-semibold text-slate-900">
+                    <span className="font-semibold text-[#35141C]">
                       {settlement.from}
                     </span>
-                    <ArrowRight size={16} className="text-slate-400" />
-                    <span className="font-semibold text-slate-900">
+                    <ArrowRight size={16} className="text-[#967780]" />
+                    <span className="font-semibold text-[#35141C]">
                       {settlement.to}
                     </span>
                   </div>
-                  <p className="mt-1 text-xs text-slate-500">
+                  <p className="mt-1 text-xs text-[#967780]">
                     {settlement.group}
                   </p>
                 </div>
 
                 <div className="flex items-center justify-between gap-4 sm:justify-end">
                   <div className="text-right">
-                    <p className="font-bold text-slate-900">
+                    <p className="font-bold text-[#35141C]">
                       {formatAmount(settlement.amount)}
                     </p>
                     <span
                       className={`inline-flex items-center gap-1 text-xs font-medium ${
                         settlement.status === 'Completed'
-                          ? 'text-emerald-600'
-                          : 'text-amber-600'
+                          ? 'text-[#7A2637]'
+                          : 'text-[#A61D36]'
                       }`}
                     >
                       {settlement.status === 'Completed' ? (
@@ -343,7 +335,7 @@ function Balances() {
                   {settlement.status === 'Pending' && (
                     <button
                       onClick={() => markCompleted(settlement.id)}
-                      className="rounded-xl bg-indigo-600 px-3 py-2 text-xs font-semibold text-white transition hover:bg-indigo-700"
+                      className="rounded-xl bg-[#A61D36] px-3 py-2 text-xs font-semibold text-white transition hover:bg-[#86172B]"
                     >
                       Mark Completed
                     </button>
@@ -355,7 +347,7 @@ function Balances() {
         )}
       </div>
 
-      <p className="text-xs text-slate-400">
+      <p className="text-xs text-[#967780]">
         Demo balances and settlements. Mark Completed only changes local demo state; it does not transfer money.
       </p>
     </div>

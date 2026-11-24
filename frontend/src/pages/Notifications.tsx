@@ -153,21 +153,6 @@ function Notifications() {
         </div>
       </div>
 
-      {/* Summary */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5">
-        <div className="flex items-center gap-3">
-          <div className="rounded-xl bg-indigo-100 p-3 text-indigo-600">
-            <Bell size={20} />
-          </div>
-          <div>
-            <p className="text-sm text-slate-500">Unread notifications</p>
-            <h3 className="text-2xl font-bold text-slate-900">
-              {unreadCount}
-            </h3>
-          </div>
-        </div>
-      </div>
-
       {/* Filters */}
       <div className="flex gap-2">
         <button
