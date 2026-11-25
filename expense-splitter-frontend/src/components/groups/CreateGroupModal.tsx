@@ -1,15 +1,24 @@
+
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { Modal } from '../common/Modal';
 import { GroupCategory } from '../../types';
-import { Sparkles, Users, Check } from 'lucide-react';
+import { Check } from 'lucide-react';
 
 interface CreateGroupModalProps {
   isOpen: boolean;
   onClose: () => void;
 }
 
-const CATEGORIES: GroupCategory[] = ['Trip', 'Roommates', 'Dinner & Parties', 'Project', 'Family', 'Event', 'Other'];
+const CATEGORIES: GroupCategory[] = [
+  'Trip',
+  'Roommates',
+  'Dinner & Parties',
+  'Project',
+  'Family',
+  'Event',
+  'Other',
+];
 
 const BANNER_GRADIENTS = [
   { label: 'Deep Indigo', val: 'from-blue-600 to-indigo-700' },
@@ -19,7 +28,10 @@ const BANNER_GRADIENTS = [
   { label: 'Midnight Slate', val: 'from-slate-800 to-slate-950' },
 ];
 
-export const CreateGroupModal: React.FC<CreateGroupModalProps> = ({ isOpen, onClose }) => {
+export const CreateGroupModal: React.FC<CreateGroupModalProps> = ({
+  isOpen,
+  onClose,
+}) => {
   const { createGroup, users, currentUser } = useApp();
 
   const [name, setName] = useState('');
@@ -30,11 +42,9 @@ export const CreateGroupModal: React.FC<CreateGroupModalProps> = ({ isOpen, onCl
   const [selectedUserIds, setSelectedUserIds] = useState<string[]>([]);
 
   const handleToggleUser = (uid: string) => {
-    if (selectedUserIds.includes(uid)) {
-      setSelectedUserIds(selectedUserIds.filter((id) => id !== uid));
-    } else {
-      setSelectedUserIds([...selectedUserIds, uid]);
-    }
+    setSelectedUserIds((prev) =>
+      prev.includes(uid) ? prev.filter((id) => id !== uid) : [...prev, uid]
+    );
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -60,6 +70,12 @@ export const CreateGroupModal: React.FC<CreateGroupModalProps> = ({ isOpen, onCl
 
   const availableUsers = users.filter((u) => u.id !== currentUser.id);
 
+  const labelClass =
+    'block text-xs font-bold text-slate-200 uppercase tracking-wider mb-2';
+
+  const inputClass =
+    'w-full bg-[#0F172A] border border-slate-600 rounded-xl px-4 py-3 text-sm font-medium text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 transition-all';
+
   return (
     <Modal
       isOpen={isOpen}
@@ -68,43 +84,44 @@ export const CreateGroupModal: React.FC<CreateGroupModalProps> = ({ isOpen, onCl
       subtitle="Organize shared bills for trips, apartments, or events"
       maxWidth="lg"
     >
-      <form onSubmit={handleSubmit} className="space-y-4">
+      <form onSubmit={handleSubmit} className="space-y-5">
+
+        {/* Group Name */}
         <div>
-          <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-            Group Name *
-          </label>
+          <label className={labelClass}>Group Name *</label>
+
           <input
             type="text"
             required
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="e.g. Manali Snow Trek 🏔️, Apt 501 Flatmates"
-            className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-hidden focus:border-indigo-600"
+            className={inputClass}
           />
         </div>
 
+        {/* Description */}
         <div>
-          <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-            Description
-          </label>
+          <label className={labelClass}>Description</label>
+
           <input
             type="text"
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             placeholder="Short overview of what this group shares"
-            className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs font-medium text-slate-900 focus:outline-hidden focus:border-indigo-600"
+            className={inputClass}
           />
         </div>
 
-        <div className="grid grid-cols-2 gap-3">
+        {/* Category and Currency */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-              Category
-            </label>
+            <label className={labelClass}>Category</label>
+
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value as GroupCategory)}
-              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold text-slate-900 focus:outline-hidden focus:border-indigo-600"
+              className={inputClass}
             >
               {CATEGORIES.map((c) => (
                 <option key={c} value={c}>
@@ -115,13 +132,12 @@ export const CreateGroupModal: React.FC<CreateGroupModalProps> = ({ isOpen, onCl
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-              Currency
-            </label>
+            <label className={labelClass}>Currency</label>
+
             <select
               value={currency}
               onChange={(e) => setCurrency(e.target.value)}
-              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold text-slate-900 focus:outline-hidden focus:border-indigo-600"
+              className={inputClass}
             >
               <option value="₹">INR (₹)</option>
               <option value="$">USD ($)</option>
@@ -131,70 +147,127 @@ export const CreateGroupModal: React.FC<CreateGroupModalProps> = ({ isOpen, onCl
           </div>
         </div>
 
-        {/* Gradient style */}
+        {/* Banner Theme */}
         <div>
-          <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
-            Card Banner Theme
-          </label>
-          <div className="flex gap-2">
-            {BANNER_GRADIENTS.map((g) => (
-              <button
-                type="button"
-                key={g.label}
-                onClick={() => setBannerColor(g.val)}
-                className={`flex-1 h-8 rounded-lg bg-linear-to-r ${g.val} transition-transform ${
-                  bannerColor === g.val ? 'ring-2 ring-indigo-600 ring-offset-2 scale-105' : 'opacity-70 hover:opacity-100'
-                }`}
-              />
-            ))}
-          </div>
-        </div>
+          <label className={labelClass}>Card Banner Theme</label>
 
-        {/* Invite Initial Registered Members */}
-        <div>
-          <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2 flex items-center justify-between">
-            <span>Invite Registered Members</span>
-            <span className="text-[11px] font-normal text-slate-400">
-              {selectedUserIds.length} selected
-            </span>
-          </label>
-          <div className="space-y-1.5 max-h-40 overflow-y-auto border border-slate-200 rounded-xl p-2 bg-slate-50/50">
-            {availableUsers.map((u) => {
-              const isSelected = selectedUserIds.includes(u.id);
+          <div className="grid grid-cols-5 gap-3">
+            {BANNER_GRADIENTS.map((g) => {
+              const isSelected = bannerColor === g.val;
+
               return (
-                <div
-                  key={u.id}
-                  onClick={() => handleToggleUser(u.id)}
-                  className={`flex items-center justify-between p-2 rounded-lg cursor-pointer transition-colors ${
-                    isSelected ? 'bg-indigo-50 border border-indigo-200' : 'hover:bg-slate-100'
+                <button
+                  type="button"
+                  key={g.label}
+                  title={g.label}
+                  aria-label={g.label}
+                  aria-pressed={isSelected}
+                  onClick={() => setBannerColor(g.val)}
+                  className={`h-12 rounded-xl bg-gradient-to-r ${g.val} relative transition-all ${
+                    isSelected
+                      ? 'ring-2 ring-blue-400 ring-offset-2 ring-offset-[#111827] scale-[1.03]'
+                      : 'border border-white/10 hover:scale-[1.03]'
                   }`}
                 >
-                  <div className="flex items-center gap-2">
-                    <img src={u.avatar} alt={u.name} className="w-6 h-6 rounded-md object-cover" />
-                    <div>
-                      <div className="text-xs font-semibold text-slate-800">{u.name}</div>
-                      <div className="text-[10px] text-slate-500">{u.email}</div>
-                    </div>
-                  </div>
-                  {isSelected && <Check className="w-4 h-4 text-indigo-600" />}
-                </div>
+                  {isSelected && (
+                    <span className="absolute inset-0 flex items-center justify-center">
+                      <Check className="w-5 h-5 text-white drop-shadow-md" />
+                    </span>
+                  )}
+                </button>
               );
             })}
           </div>
+
+          <p className="text-xs text-slate-400 mt-2">
+            Choose a colour theme for your group banner.
+          </p>
         </div>
 
-        <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-100">
+        {/* Invite Members */}
+        <div>
+          <div className="flex items-center justify-between gap-3 mb-2">
+            <label className={labelClass}>
+              Invite Registered Members
+            </label>
+
+            <span className="text-xs font-semibold text-blue-400 whitespace-nowrap">
+              {selectedUserIds.length} selected
+            </span>
+          </div>
+
+          <div className="max-h-48 overflow-y-auto rounded-xl border border-slate-600 bg-[#0F172A] p-2 space-y-2">
+            {availableUsers.length > 0 ? (
+              availableUsers.map((u) => {
+                const isSelected = selectedUserIds.includes(u.id);
+
+                return (
+                  <button
+                    type="button"
+                    key={u.id}
+                    onClick={() => handleToggleUser(u.id)}
+                    className={`w-full flex items-center justify-between gap-3 p-3 rounded-xl border text-left transition-all ${
+                      isSelected
+                        ? 'bg-blue-500/10 border-blue-500/50'
+                        : 'bg-[#182338] border-slate-700 hover:border-slate-500 hover:bg-[#202D43]'
+                    }`}
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      <img
+                        src={u.avatar}
+                        alt={u.name}
+                        className="w-10 h-10 rounded-full object-cover border border-slate-600 shrink-0"
+                      />
+
+                      <div className="min-w-0">
+                        <div className="text-sm font-semibold text-white">
+                          {u.name}
+                        </div>
+
+                        <div className="text-xs text-slate-400 truncate">
+                          {u.email}
+                        </div>
+                      </div>
+                    </div>
+
+                    <span
+                      className={`w-5 h-5 rounded-md border flex items-center justify-center shrink-0 ${
+                        isSelected
+                          ? 'bg-blue-600 border-blue-500 text-white'
+                          : 'border-slate-500 bg-slate-800'
+                      }`}
+                    >
+                      {isSelected && <Check className="w-3.5 h-3.5" />}
+                    </span>
+                  </button>
+                );
+              })
+            ) : (
+              <p className="text-sm text-slate-400 text-center py-5">
+                No other registered members available.
+              </p>
+            )}
+          </div>
+
+          <p className="text-xs text-slate-400 mt-2">
+            Select the members you want to include in this group.
+          </p>
+        </div>
+
+        {/* Footer */}
+        <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-700">
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 text-xs font-semibold text-slate-600 hover:text-slate-900 rounded-xl"
+            className="px-4 py-2.5 text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-800 rounded-xl transition-colors"
           >
             Cancel
           </button>
+
           <button
             type="submit"
             disabled={!name.trim()}
-            className="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 text-white text-xs font-bold shadow-xs transition-all"
+            className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 disabled:bg-slate-700 disabled:text-slate-500 disabled:cursor-not-allowed text-white text-sm font-bold shadow-md shadow-blue-600/20 transition-all"
           >
             Create Group
           </button>

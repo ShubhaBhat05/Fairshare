@@ -12,8 +12,7 @@ import {
   CreditCard,
   CheckCircle2,
   AlertCircle,
-  Sparkles,
-  ArrowRight,
+    ArrowRight,
 } from 'lucide-react';
 import {
   ResponsiveContainer,
@@ -122,7 +121,7 @@ export const Dashboard: React.FC = () => {
       {/* Personalized Greeting & Bento Hero Banner */}
       <div className="relative overflow-hidden glass-card rounded-3xl p-6 sm:p-8 border border-white/15 shadow-2xl">
         <div className="absolute top-0 right-0 w-80 h-80 bg-gradient-to-br from-indigo-500/20 via-purple-500/20 to-pink-500/10 rounded-full blur-3xl pointer-events-none" />
-        
+
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="flex items-center gap-4 sm:gap-5">
             <div className="relative">
@@ -145,7 +144,7 @@ export const Dashboard: React.FC = () => {
                   {currentUser.role === 'ADMIN' ? 'Platform Admin' : 'Active Member'}
                 </span>
               </div>
-              <p className="text-xs sm:text-sm text-slate-300 mt-1 font-medium">
+              <p className="text-xs sm:text-sm text-slate-200 mt-1 font-medium">
                 Live balances, greedy settlement suggestions, and group audit logs for <strong className="text-purple-300">{currentUser.name}</strong>.
               </p>
             </div>
@@ -211,7 +210,7 @@ export const Dashboard: React.FC = () => {
                       <div className="text-sm font-black text-white">
                         {payerPart?.name} reported paying {grp?.currency || '₹'}{stl.paidAmount}
                       </div>
-                      <div className="text-xs font-medium text-slate-300">
+                      <div className="text-xs font-medium text-slate-200">
                         {stl.paymentMethod} {stl.referenceId ? `• Ref: ${stl.referenceId}` : ''}
                       </div>
                     </div>
@@ -264,7 +263,7 @@ export const Dashboard: React.FC = () => {
               {financials.netBalance > 0 ? '+' : ''}
               {formatMoney(financials.netBalance)}
             </div>
-            <p className="text-xs font-medium text-slate-300 mt-1">
+            <p className="text-xs font-medium text-slate-200 mt-1">
               {financials.netBalance > 0
                 ? 'You are net receivable from groups'
                 : financials.netBalance < 0
@@ -347,26 +346,26 @@ export const Dashboard: React.FC = () => {
                   Volume Analysis
                 </span>
               </h3>
-              <p className="text-xs font-medium text-slate-300 mt-0.5">Historical group expenditure curve</p>
+              <p className="text-xs font-medium text-slate-200 mt-0.5">Historical group expenditure curve</p>
             </div>
             <Link to="/analytics" className="text-xs font-extrabold text-purple-400 hover:text-purple-300 flex items-center gap-1">
               Full Analytics <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
 
-          <div className="h-68 w-full">
+          <div className="h-64 sm:h-72 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={chartData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
                 <defs>
                   <linearGradient id="spendGradientAurora" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="5%" stopColor="#818cf8" stopOpacity={0.6} />
-                    <stop offset="50%" stopColor="#c084fc" stopOpacity={0.25} />
+                    <stop offset="50%" stopColor="#D946EF" stopOpacity={0.25} />
                     <stop offset="95%" stopColor="#38bdf8" stopOpacity={0.0} />
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="rgba(255, 255, 255, 0.08)" />
-                <XAxis dataKey="month" stroke="#94a3b8" fontSize={12} fontWeight={600} tickLine={false} />
-                <YAxis stroke="#94a3b8" fontSize={12} fontWeight={600} tickLine={false} tickFormatter={(v) => `₹${v}`} />
+                <XAxis dataKey="month" stroke="#94A3B8" fontSize={12} fontWeight={600} tickLine={false} />
+                <YAxis stroke="#94A3B8" fontSize={12} fontWeight={600} tickLine={false} tickFormatter={(v) => `₹${v}`} />
                 <Tooltip
                   formatter={(val: any) => [`₹${val}`, 'Expenditure Volume']}
                   contentStyle={{
@@ -382,7 +381,7 @@ export const Dashboard: React.FC = () => {
                 <Area
                   type="monotone"
                   dataKey="spent"
-                  stroke="#c084fc"
+                  stroke="#D946EF"
                   strokeWidth={3}
                   fillOpacity={1}
                   fill="url(#spendGradientAurora)"
@@ -398,7 +397,7 @@ export const Dashboard: React.FC = () => {
             <div className="flex items-center justify-between mb-4">
               <div>
                 <h3 className="text-base font-black text-white">Settlement Suggestions</h3>
-                <p className="text-xs font-medium text-slate-300">Greedy minimum transaction paths</p>
+                <p className="text-xs font-medium text-slate-200">Greedy minimum transaction paths</p>
               </div>
               <Link to="/settlements" className="text-xs font-extrabold text-purple-400 hover:underline">
                 View All
@@ -407,7 +406,7 @@ export const Dashboard: React.FC = () => {
 
             <div className="space-y-3">
               {actionableSettlements.length === 0 ? (
-                <div className="py-8 text-center text-xs text-slate-300 font-bold">
+                <div className="py-8 text-center text-xs text-slate-200 font-bold">
                   <CheckCircle2 className="w-10 h-10 text-emerald-400 mx-auto mb-2" />
                   All your active groups are fully settled!
                 </div>
@@ -434,7 +433,7 @@ export const Dashboard: React.FC = () => {
                       </span>
                     </div>
 
-                    <div className="flex items-center justify-between text-xs text-slate-400 pt-2 border-t border-white/10">
+                    <div className="flex items-center justify-between text-xs text-slate-200 pt-2 border-t border-white/10">
                       <span className="font-medium text-slate-300">{item.groupName}</span>
                       {item.isPayer && (
                         <button
@@ -478,7 +477,7 @@ export const Dashboard: React.FC = () => {
         <div className="flex items-center justify-between mb-5">
           <div>
             <h3 className="text-base font-black text-white">Your Expense Circles</h3>
-            <p className="text-xs font-medium text-slate-300">Active circles sharing expenses</p>
+            <p className="text-xs font-medium text-slate-200">Active circles sharing expenses</p>
           </div>
           <Link to="/groups" className="text-xs font-extrabold text-purple-400 hover:underline">
             View All Groups &rarr;
@@ -487,7 +486,11 @@ export const Dashboard: React.FC = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {groups.slice(0, 3).map((grp) => {
-            const fallbackType = grp.id.includes('goa') ? 'beach' : grp.id.includes('roommates') ? 'roommates' : 'dinner';
+            const fallbackType = grp.id.includes('goa')
+              ? 'beach'
+              : grp.id.includes('roommates')
+              ? 'roommates'
+              : 'dinner';
             return (
               <Link
                 key={grp.id}
@@ -511,11 +514,11 @@ export const Dashboard: React.FC = () => {
                   <h4 className="font-black text-sm text-white group-hover:text-purple-300 transition-colors">
                     {grp.name}
                   </h4>
-                  <p className="text-xs text-slate-300 mt-1 line-clamp-1 font-medium">
+                  <p className="text-xs text-slate-200 mt-1 line-clamp-1 font-medium">
                     {grp.description}
                   </p>
                   <div className="mt-3 flex items-center justify-between text-xs pt-2 border-t border-white/10">
-                    <span className="text-slate-400 font-medium">{grp.participants.length} members</span>
+                    <span className="text-slate-300 font-medium">{grp.participants.length} members</span>
                     <span className="font-black text-purple-400 group-hover:translate-x-1 transition-transform flex items-center gap-1">
                       Open Ledger &rarr;
                     </span>
@@ -532,7 +535,7 @@ export const Dashboard: React.FC = () => {
         <div className="flex items-center justify-between mb-4">
           <div>
             <h3 className="text-base font-black text-white">Recent Group Expenses</h3>
-            <p className="text-xs font-medium text-slate-300">Audit trail of transactions across groups</p>
+            <p className="text-xs font-medium text-slate-200">Audit trail of transactions across groups</p>
           </div>
           <Link to="/expenses" className="text-xs font-extrabold text-purple-400 hover:text-purple-300">
             View All ({expenses.length}) &rarr;
@@ -542,7 +545,7 @@ export const Dashboard: React.FC = () => {
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="border-b border-white/10 text-slate-300 font-black uppercase tracking-wider bg-white/[0.04]">
+              <tr className="border-b border-white/10 text-slate-200 font-black uppercase tracking-wider bg-white/[0.04]">
                 <th className="py-3 px-3">Expense</th>
                 <th className="py-3 px-3">Group</th>
                 <th className="py-3 px-3">Category</th>
@@ -560,7 +563,7 @@ export const Dashboard: React.FC = () => {
                   <tr key={exp.id} className="hover:bg-white/[0.06] transition-colors">
                     <td className="py-3.5 px-3">
                       <div className="font-black text-white text-sm">{exp.title}</div>
-                      <div className="text-[11px] text-slate-400">{exp.date}</div>
+                      <div className="text-[11px] text-slate-300">{exp.date}</div>
                     </td>
                     <td className="py-3.5 px-3 font-bold text-slate-300">
                       {grp?.name || 'Group'}
@@ -596,10 +599,7 @@ export const Dashboard: React.FC = () => {
       </div>
 
       {/* Modals */}
-      <CreateGroupModal
-        isOpen={isCreateGroupOpen}
-        onClose={() => setIsCreateGroupOpen(false)}
-      />
+      <CreateGroupModal isOpen={isCreateGroupOpen} onClose={() => setIsCreateGroupOpen(false)} />
 
       {activeReportModal && (
         <ReportPaymentModal

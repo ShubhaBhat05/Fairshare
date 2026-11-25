@@ -150,15 +150,85 @@ export const GroupDetails: React.FC = () => {
 
       {/* Hero Header Banner with Bulletproof Cover Image */}
       <div className="glass-card rounded-3xl overflow-hidden shadow-2xl">
-        <div className="relative h-60 sm:h-72 overflow-hidden bg-slate-900">
-          <RelatableImage
-            src={group.coverImage}
-            alt={group.name}
-            type={fallbackType}
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0d1224] via-[#0d1224]/60 to-transparent flex items-end p-6 sm:p-8">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 w-full">
+        <div
+  className={`relative h-48 sm:h-56 overflow-hidden bg-gradient-to-br ${
+    group.bannerColor || 'from-blue-600 to-indigo-700'
+  }`}
+>
+  {group.coverImage && (
+    <RelatableImage
+      src={group.coverImage}
+      alt={group.name}
+      type={fallbackType}
+      className="w-full h-full object-cover"
+    />
+  )}
+          <div className="absolute inset-0 bg-gradient-to-t from-[#182338] via-[#182338]/65 to-[#182338]/20 flex items-end p-5 sm:p-6">
+          {/* Decorative Category Illustration */}
+<div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-30 pointer-events-none">
+  <svg
+    viewBox="0 0 320 220"
+    className="w-40 sm:w-64 md:w-72 h-auto"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    {group.category?.toLowerCase().includes('trip') ? (
+      <>
+        <circle cx="230" cy="45" r="28" fill="white" opacity="0.7" />
+        <path d="M20 190 L120 65 L215 190 Z" fill="white" opacity="0.35" />
+        <path d="M105 190 L205 35 L320 190 Z" fill="white" opacity="0.5" />
+        <path d="M165 95 L205 35 L245 95 L220 82 L205 70 L190 82 Z" fill="white" opacity="0.8" />
+        <path d="M0 190 Q80 150 160 190 T320 190" stroke="white" strokeWidth="5" opacity="0.7" />
+      </>
+    ) : group.category?.toLowerCase().includes('room') ? (
+      <>
+        <path d="M55 110 L160 30 L265 110 V195 H55 Z" fill="white" opacity="0.35" />
+        <path d="M35 112 L160 18 L285 112" stroke="white" strokeWidth="10" strokeLinecap="round" strokeLinejoin="round" opacity="0.8" />
+        <rect x="110" y="115" width="45" height="80" rx="6" fill="white" opacity="0.7" />
+        <rect x="180" y="120" width="45" height="40" rx="5" fill="white" opacity="0.7" />
+        <rect x="75" y="120" width="25" height="35" rx="4" fill="white" opacity="0.55" />
+      </>
+    ) : group.category?.toLowerCase().includes('dinner') || group.category?.toLowerCase().includes('part') ? (
+      <>
+        <circle cx="160" cy="110" r="75" stroke="white" strokeWidth="10" opacity="0.6" />
+        <circle cx="160" cy="110" r="48" stroke="white" strokeWidth="5" opacity="0.5" />
+        <path d="M110 55 L130 85 L150 55 L170 85 L190 55 L210 85" stroke="white" strokeWidth="8" strokeLinecap="round" opacity="0.65" />
+        <path d="M90 170 Q160 205 230 170" stroke="white" strokeWidth="10" strokeLinecap="round" opacity="0.7" />
+        <circle cx="120" cy="105" r="8" fill="white" />
+        <circle cx="160" cy="105" r="8" fill="white" />
+        <circle cx="200" cy="105" r="8" fill="white" />
+        <path d="M60 45 L70 25 L80 45 L100 55 L80 65 L70 85 L60 65 L40 55 Z" fill="white" opacity="0.7" />
+      </>
+    ) : group.category?.toLowerCase().includes('project') ? (
+      <>
+        <rect x="55" y="50" width="210" height="130" rx="18" fill="white" opacity="0.3" />
+        <rect x="75" y="70" width="170" height="90" rx="10" stroke="white" strokeWidth="6" opacity="0.8" />
+        <path d="M115 100 L140 120 L115 140" stroke="white" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M155 140 H195" stroke="white" strokeWidth="8" strokeLinecap="round" />
+        <path d="M120 190 H200" stroke="white" strokeWidth="10" strokeLinecap="round" opacity="0.6" />
+      </>
+    ) : group.category?.toLowerCase().includes('family') || group.category?.toLowerCase().includes('event') ? (
+      <>
+        <circle cx="110" cy="80" r="30" fill="white" opacity="0.7" />
+        <circle cx="205" cy="80" r="30" fill="white" opacity="0.6" />
+        <circle cx="160" cy="55" r="35" fill="white" opacity="0.8" />
+        <path d="M55 185 Q60 120 110 120 Q160 120 160 185" fill="white" opacity="0.4" />
+        <path d="M160 185 Q160 120 205 120 Q260 120 265 185" fill="white" opacity="0.4" />
+        <path d="M100 185 Q105 100 160 100 Q215 100 220 185" fill="white" opacity="0.65" />
+        <path d="M45 35 L55 15 L65 35 L85 45 L65 55 L55 75 L45 55 L25 45 Z" fill="white" opacity="0.7" />
+      </>
+    ) : (
+      <>
+        <circle cx="160" cy="110" r="80" stroke="white" strokeWidth="8" opacity="0.5" />
+        <circle cx="160" cy="110" r="55" stroke="white" strokeWidth="5" opacity="0.4" />
+        <circle cx="160" cy="110" r="25" fill="white" opacity="0.5" />
+        <path d="M50 45 L70 85 L110 65 L90 25 Z" fill="white" opacity="0.5" />
+        <path d="M230 145 L270 175 L290 130 L250 110 Z" fill="white" opacity="0.5" />
+      </>
+    )}
+  </svg>
+</div>
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 w-full">
               <div>
                 <div className="flex items-center gap-2 mb-2">
                   <Badge variant="blue" size="sm" className="bg-slate-950/70 text-white font-black border-white/20 backdrop-blur-md">
@@ -176,7 +246,7 @@ export const GroupDetails: React.FC = () => {
                 </p>
               </div>
 
-              <div className="bg-[#12182b]/90 backdrop-blur-xl rounded-2xl p-4 sm:p-5 border border-white/15 shrink-0 text-white shadow-2xl">
+              <div className="bg-[#12182b]/95 backdrop-blur-md rounded-xl p-3 sm:p-4 border border-white/15 shrink-0 text-white shadow-xl">
                 <span className="text-[11px] text-slate-400 block uppercase tracking-wider font-extrabold">
                   Total Expenditure
                 </span>
@@ -192,14 +262,14 @@ export const GroupDetails: React.FC = () => {
         </div>
 
         {/* Action Bar */}
-        <div className="p-4 sm:px-6 bg-white/[0.03] border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+        <div className="p-4 sm:px-6 bg-[#10192B] border-t border-slate-700/70 flex flex-col xl:flex-row items-stretch xl:items-center justify-between gap-4">
           {/* Tabs */}
-          <div className="flex bg-white/[0.06] p-1.5 rounded-2xl text-xs font-bold gap-1 border border-white/10 backdrop-blur-md">
+          <div className="flex flex-wrap sm:flex-nowrap overflow-x-auto bg-[#0E1525] p-1.5 rounded-xl text-xs font-bold gap-1 border border-slate-700/70 max-w-full">
             <button
               onClick={() => setActiveTab('BALANCES')}
-              className={`px-3.5 sm:px-5 py-2.5 rounded-xl transition-all ${
+              className={`px-3 sm:px-4 py-2.5 rounded-lg transition-all whitespace-nowrap ${
                 activeTab === 'BALANCES'
-                  ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-md shadow-purple-600/30 scale-102 font-extrabold'
+                  ? 'bg-blue-600 text-white shadow-sm font-extrabold'
                   : 'text-slate-300 hover:text-white hover:bg-white/[0.08]'
               }`}
             >
@@ -207,9 +277,9 @@ export const GroupDetails: React.FC = () => {
             </button>
             <button
               onClick={() => setActiveTab('EXPENSES')}
-              className={`px-3.5 sm:px-5 py-2.5 rounded-xl transition-all ${
+              className={`px-3 sm:px-4 py-2.5 rounded-lg transition-all whitespace-nowrap ${
                 activeTab === 'EXPENSES'
-                  ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-md shadow-purple-600/30 scale-102 font-extrabold'
+                  ? 'bg-blue-600 text-white shadow-sm font-extrabold'
                   : 'text-slate-300 hover:text-white hover:bg-white/[0.08]'
               }`}
             >
@@ -217,9 +287,9 @@ export const GroupDetails: React.FC = () => {
             </button>
             <button
               onClick={() => setActiveTab('MEMBERS')}
-              className={`px-3.5 sm:px-5 py-2.5 rounded-xl transition-all ${
+              className={`px-3 sm:px-4 py-2.5 rounded-lg transition-all whitespace-nowrap ${
                 activeTab === 'MEMBERS'
-                  ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-md shadow-purple-600/30 scale-102 font-extrabold'
+                  ? 'bg-blue-600 text-white shadow-sm font-extrabold'
                   : 'text-slate-300 hover:text-white hover:bg-white/[0.08]'
               }`}
             >
@@ -227,9 +297,9 @@ export const GroupDetails: React.FC = () => {
             </button>
             <button
               onClick={() => setActiveTab('ANALYTICS')}
-              className={`px-3.5 sm:px-5 py-2.5 rounded-xl transition-all ${
+              className={`px-3 sm:px-4 py-2.5 rounded-lg transition-all whitespace-nowrap ${
                 activeTab === 'ANALYTICS'
-                  ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-md shadow-purple-600/30 scale-102 font-extrabold'
+                  ? 'bg-blue-600 text-white shadow-sm font-extrabold'
                   : 'text-slate-300 hover:text-white hover:bg-white/[0.08]'
               }`}
             >
@@ -248,7 +318,7 @@ export const GroupDetails: React.FC = () => {
             </button>
             <button
               onClick={() => setIsAddGuestOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl bg-white/[0.08] border border-white/15 text-slate-200 hover:bg-white/[0.14] text-xs font-bold transition-colors"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl bg-slate-800 border border-slate-700 text-slate-200 hover:bg-slate-700 text-xs font-bold transition-colors"
             >
               <UserPlus className="w-4 h-4 text-cyan-400" />
               Add Guest
@@ -315,7 +385,7 @@ export const GroupDetails: React.FC = () => {
                   return (
                     <div
                       key={idx}
-                      className="p-5 rounded-2xl border border-white/10 bg-white/[0.04] flex flex-col justify-between gap-4 shadow-sm"
+                      className="p-5 rounded-2xl border border-white/10 bg-[#182338] flex flex-col justify-between gap-4 shadow-sm"
                     >
                       <div className="flex items-center justify-between">
                         {/* Payer */}
@@ -337,7 +407,7 @@ export const GroupDetails: React.FC = () => {
                         </div>
 
                         {/* Amount */}
-                        <div className="text-center px-4 py-2 rounded-2xl bg-white/[0.06] border border-white/10 shadow-xs">
+                        <div className="text-center px-4 py-2 rounded-2xl bg-[#10192B] border border-slate-700/70 shadow-xs">
                           <span className="text-base font-black text-cyan-300 font-mono">
                             {formatMoney(item.amount, group.currency)}
                           </span>
@@ -709,7 +779,7 @@ export const GroupDetails: React.FC = () => {
             <h3 className="font-black text-white text-base mb-1">Expenditure by Category</h3>
             <p className="text-xs text-slate-400 font-medium mb-4">Proportion of group spending</p>
 
-            <div className="h-68 w-full">
+            <div className="h-64 sm:h-72 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <RechartsPie>
                   <Pie
@@ -755,7 +825,7 @@ export const GroupDetails: React.FC = () => {
             <h3 className="font-black text-white text-base mb-1">Paid vs Expense Share</h3>
             <p className="text-xs text-slate-400 font-medium mb-4">Comparison of each member's upfront contributions</p>
 
-            <div className="h-68 w-full">
+            <div className="h-64 sm:h-72 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={memberAnalyticsData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
                   <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#1e293b" />

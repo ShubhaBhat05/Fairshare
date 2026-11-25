@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import {
   Sparkles,
   ArrowRight,
-  Zap,
   Split,
   CreditCard,
   Users,
@@ -83,12 +82,15 @@ export const LandingPage: React.FC = () => {
       <nav className="border-b border-slate-800/80 bg-[#0B0F19]/90 backdrop-blur-md sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-purple-600 flex items-center justify-center text-white font-black text-lg shadow-lg shadow-blue-500/30">
-              EQ
+            <div className="w-10 h-10 flex items-center justify-center" aria-label="Fairshare logo">
+              <svg viewBox="0 0 48 48" className="w-10 h-10" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="17" cy="24" r="15" stroke="#60A5FA" strokeWidth="4.5" />
+                <circle cx="31" cy="24" r="15" stroke="#34D399" strokeWidth="4.5" />
+              </svg>
             </div>
             <div className="flex flex-col">
               <span className="font-black text-xl tracking-tight text-white flex items-center gap-1.5">
-                EquiSplit
+                Fairshare
                 <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-400 border border-blue-500/30 uppercase tracking-wider">
                   AI
                 </span>
@@ -331,7 +333,7 @@ export const LandingPage: React.FC = () => {
                   <div>
                     <p className="text-sm font-black text-white">Everyone is settled</p>
                     <p className="text-xs text-slate-400 mt-1 leading-relaxed">
-                      EquiSplit calculates who owes whom and presents a clear settlement plan, so the group doesn’t have to work out every repayment manually.
+                      Fairshare calculates who owes whom and presents a clear settlement plan, so the group doesn’t have to work out every repayment manually.
                     </p>
                   </div>
                 </div>
@@ -352,7 +354,7 @@ export const LandingPage: React.FC = () => {
             Simple 3-Step Flow
           </span>
           <h2 className="text-3xl sm:text-4xl font-black text-white">
-            How EquiSplit Works in the Real World
+            How Fairshare Works in the Real World
           </h2>
         </div>
 
@@ -443,77 +445,36 @@ export const LandingPage: React.FC = () => {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="p-6 rounded-2xl bg-[#131B2E] border border-slate-700/80 shadow-md hover:border-slate-600 transition-all">
-              <div className="w-12 h-12 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center mb-4 font-black border border-blue-500/30">
-                <Zap className="w-6 h-6" />
-              </div>
-              <h3 className="text-base font-black text-white mb-2">
-                Greedy Minimum Transfers
-              </h3>
-              <p className="text-xs text-slate-300 leading-relaxed font-medium">
-                Instead of 10 circular repayments, our algorithm computes the shortest path of transfers (e.g. Rahul pays Carol ₹500, Priya pays Carol ₹1,000).
-              </p>
+          <div className="flex flex-col md:flex-row md:items-center md:justify-center gap-4 md:gap-0 max-w-6xl mx-auto px-2 md:px-0">
+            {/* Queue-style cards: compact by default, details reveal on hover/focus */}
+            <div className="group relative z-0 flex-1 min-w-0 p-5 rounded-2xl bg-[#131B2E] border border-slate-700/80 shadow-md transition-all duration-300 ease-out md:-mr-3 md:rotate-[-3deg] hover:rotate-0 hover:-translate-y-5 hover:scale-105 hover:z-20 hover:border-emerald-400/60 hover:shadow-2xl hover:shadow-emerald-500/10 focus-within:z-20 focus-within:-translate-y-5 focus-within:scale-105">
+              <div className="w-12 h-12 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center mb-4 font-black border border-emerald-500/30"><Users className="w-6 h-6" /></div>
+              <h3 className="text-base font-black text-white mb-2">Guest Participant Identities</h3>
+              <p className="text-xs text-slate-300 leading-relaxed font-medium md:max-h-0 md:opacity-0 md:overflow-hidden md:group-hover:max-h-40 md:group-hover:opacity-100 md:group-focus-within:max-h-40 md:group-focus-within:opacity-100 transition-all duration-300">Add friends with their phone number or name. Guests participate in all balances, settlements, and reports, and can claim their ledger later!</p>
             </div>
 
-            <div className="p-6 rounded-2xl bg-[#131B2E] border border-slate-700/80 shadow-md hover:border-slate-600 transition-all">
-              <div className="w-12 h-12 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center mb-4 font-black border border-emerald-500/30">
-                <Users className="w-6 h-6" />
-              </div>
-              <h3 className="text-base font-black text-white mb-2">
-                Guest Participant Identities
-              </h3>
-              <p className="text-xs text-slate-300 leading-relaxed font-medium">
-                Add friends with their phone number or name. Guests participate in all balances, settlements, and reports, and can claim their ledger later!
-              </p>
+            <div className="group relative z-0 flex-1 min-w-0 p-5 rounded-2xl bg-[#131B2E] border border-slate-700/80 shadow-md transition-all duration-300 ease-out md:-mr-3 md:rotate-[2deg] hover:rotate-0 hover:-translate-y-5 hover:scale-105 hover:z-20 hover:border-purple-400/60 hover:shadow-2xl hover:shadow-purple-500/10 focus-within:z-20 focus-within:-translate-y-5 focus-within:scale-105">
+              <div className="w-12 h-12 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center mb-4 font-black border border-purple-500/30"><Bot className="w-6 h-6" /></div>
+              <h3 className="text-base font-black text-white mb-2">AI Financial Assistant</h3>
+              <p className="text-xs text-slate-300 leading-relaxed font-medium md:max-h-0 md:opacity-0 md:overflow-hidden md:group-hover:max-h-40 md:group-hover:opacity-100 md:group-focus-within:max-h-40 md:group-focus-within:opacity-100 transition-all duration-300">Ask questions conversationally: “Who owes me money?”, “How much did we spend on food?”, or “What payments are pending?”</p>
             </div>
 
-            <div className="p-6 rounded-2xl bg-[#131B2E] border border-slate-700/80 shadow-md hover:border-slate-600 transition-all">
-              <div className="w-12 h-12 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center mb-4 font-black border border-purple-500/30">
-                <Bot className="w-6 h-6" />
-              </div>
-              <h3 className="text-base font-black text-white mb-2">
-                AI Financial Assistant
-              </h3>
-              <p className="text-xs text-slate-300 leading-relaxed font-medium">
-                Ask questions conversationally: "Who owes me money?", "How much did we spend on food?", or "What payments are pending?"
-              </p>
+            <div className="group relative z-0 flex-1 min-w-0 p-5 rounded-2xl bg-[#131B2E] border border-slate-700/80 shadow-md transition-all duration-300 ease-out md:-mr-3 md:rotate-[-1deg] hover:rotate-0 hover:-translate-y-5 hover:scale-105 hover:z-20 hover:border-amber-400/60 hover:shadow-2xl hover:shadow-amber-500/10 focus-within:z-20 focus-within:-translate-y-5 focus-within:scale-105">
+              <div className="w-12 h-12 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center mb-4 font-black border border-amber-500/30"><CreditCard className="w-6 h-6" /></div>
+              <h3 className="text-base font-black text-white mb-2">Payment Reporting & Confirmations</h3>
+              <p className="text-xs text-slate-300 leading-relaxed font-medium md:max-h-0 md:opacity-0 md:overflow-hidden md:group-hover:max-h-40 md:group-hover:opacity-100 md:group-focus-within:max-h-40 md:group-focus-within:opacity-100 transition-all duration-300">Payers report payments with UTR/receipt reference. Receivers verify and confirm, ensuring only confirmed transactions affect net balances.</p>
             </div>
 
-            <div className="p-6 rounded-2xl bg-[#131B2E] border border-slate-700/80 shadow-md hover:border-slate-600 transition-all">
-              <div className="w-12 h-12 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center mb-4 font-black border border-amber-500/30">
-                <CreditCard className="w-6 h-6" />
-              </div>
-              <h3 className="text-base font-black text-white mb-2">
-                Payment Reporting & Confirmations
-              </h3>
-              <p className="text-xs text-slate-300 leading-relaxed font-medium">
-                Payers report payments with UTR/receipt reference. Receivers verify and confirm, ensuring only confirmed transactions affect net balances.
-              </p>
+            <div className="group relative z-0 flex-1 min-w-0 p-5 rounded-2xl bg-[#131B2E] border border-slate-700/80 shadow-md transition-all duration-300 ease-out md:-mr-3 md:rotate-[3deg] hover:rotate-0 hover:-translate-y-5 hover:scale-105 hover:z-20 hover:border-rose-400/60 hover:shadow-2xl hover:shadow-rose-500/10 focus-within:z-20 focus-within:-translate-y-5 focus-within:scale-105">
+              <div className="w-12 h-12 rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center mb-4 font-black border border-rose-500/30"><Split className="w-6 h-6" /></div>
+              <h3 className="text-base font-black text-white mb-2">3 Flexible Splitting Methods</h3>
+              <p className="text-xs text-slate-300 leading-relaxed font-medium md:max-h-0 md:opacity-0 md:overflow-hidden md:group-hover:max-h-40 md:group-hover:opacity-100 md:group-focus-within:max-h-40 md:group-focus-within:opacity-100 transition-all duration-300">Support for Equal, Exact Custom, and Percentage splits with live remainder and 100% total validation checks.</p>
             </div>
 
-            <div className="p-6 rounded-2xl bg-[#131B2E] border border-slate-700/80 shadow-md hover:border-slate-600 transition-all">
-              <div className="w-12 h-12 rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center mb-4 font-black border border-rose-500/30">
-                <Split className="w-6 h-6" />
-              </div>
-              <h3 className="text-base font-black text-white mb-2">
-                3 Flexible Splitting Methods
-              </h3>
-              <p className="text-xs text-slate-300 leading-relaxed font-medium">
-                Support for Equal, Exact Custom, and Percentage splits with live remainder and 100% total validation checks.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-[#131B2E] border border-slate-700/80 shadow-md hover:border-slate-600 transition-all">
-              <div className="w-12 h-12 rounded-xl bg-teal-500/20 text-teal-400 flex items-center justify-center mb-4 font-black border border-teal-500/30">
-                <PieChart className="w-6 h-6" />
-              </div>
-              <h3 className="text-base font-black text-white mb-2">
-                Direct PDF Export & Analytics
-              </h3>
-              <p className="text-xs text-slate-300 leading-relaxed font-medium">
-                Category donut charts, member contribution comparisons, and one-click direct downloadable PDF financial statements.
-              </p>
+            <div className="group relative z-0 flex-1 min-w-0 p-5 rounded-2xl bg-[#131B2E] border border-slate-700/80 shadow-md transition-all duration-300 ease-out md:rotate-[-2deg] hover:rotate-0 hover:-translate-y-5 hover:scale-105 hover:z-20 hover:border-teal-400/60 hover:shadow-2xl hover:shadow-teal-500/10 focus-within:z-20 focus-within:-translate-y-5 focus-within:scale-105">
+              <div className="w-12 h-12 rounded-xl bg-teal-500/20 text-teal-400 flex items-center justify-center mb-4 font-black border border-teal-500/30"><PieChart className="w-6 h-6" /></div>
+              <h3 className="text-base font-black text-white mb-2">Direct PDF Export & Analytics</h3>
+              <p className="text-xs text-slate-300 leading-relaxed font-medium md:max-h-0 md:opacity-0 md:overflow-hidden md:group-hover:max-h-40 md:group-hover:opacity-100 md:group-focus-within:max-h-40 md:group-focus-within:opacity-100 transition-all duration-300">Category donut charts, member contribution comparisons, and one-click direct downloadable PDF financial statements.</p>
             </div>
           </div>
         </div>

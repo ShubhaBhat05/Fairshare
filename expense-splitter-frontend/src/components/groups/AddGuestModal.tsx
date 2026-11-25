@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { Modal } from '../common/Modal';
@@ -10,11 +11,6 @@ interface AddGuestModalProps {
   groupName: string;
 }
 
-/**
- * Module 4.2: Guest Participant Workflow
- * Add participants without forcing them to register.
- * Eligible for splitting, balances, and settlements.
- */
 export const AddGuestModal: React.FC<AddGuestModalProps> = ({
   isOpen,
   onClose,
@@ -42,6 +38,12 @@ export const AddGuestModal: React.FC<AddGuestModalProps> = ({
     onClose();
   };
 
+  const labelClass =
+    'flex items-center gap-2 mb-2 text-xs font-bold uppercase tracking-wider text-slate-200';
+
+  const inputClass =
+    'w-full bg-[#0F172A] border border-slate-600 rounded-xl px-4 py-3 text-sm font-medium text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 transition-all';
+
   return (
     <Modal
       isOpen={isOpen}
@@ -50,71 +52,90 @@ export const AddGuestModal: React.FC<AddGuestModalProps> = ({
       subtitle={`Include non-registered participants in ${groupName}`}
       maxWidth="md"
     >
-      <form onSubmit={handleSubmit} className="space-y-4">
-        <div className="bg-amber-50/70 border border-amber-200/60 rounded-xl p-3 text-xs text-amber-900">
-          <p className="font-semibold">No account required!</p>
-          <p className="text-[11px] text-amber-700 mt-0.5">
-            Guests are included in equal/custom splits, balances, and reports. If they sign up later, their financial history can be claimed seamlessly.
+      <form onSubmit={handleSubmit} className="space-y-5">
+
+        {/* Information */}
+        <div className="bg-amber-500/10 border border-amber-400/30 rounded-xl p-4">
+          <p className="font-bold text-sm text-amber-300">
+            No account required!
+          </p>
+          <p className="text-xs text-amber-200/90 mt-1 leading-relaxed">
+            Guests are included in equal/custom splits, balances, and reports.
+            If they sign up later, their financial history can be claimed seamlessly.
           </p>
         </div>
 
+        {/* Name */}
         <div>
-          <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
-            <User className="w-3.5 h-3.5 text-slate-400" />
+          <label className={labelClass}>
+            <User className="w-4 h-4 text-blue-400" />
             Guest Full Name *
           </label>
+
           <input
             type="text"
             required
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="e.g. Vikram Sharma"
-            className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-hidden focus:border-indigo-600"
+            className={inputClass}
           />
         </div>
 
+        {/* Phone */}
         <div>
-          <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
-            <Phone className="w-3.5 h-3.5 text-slate-400" />
-            Phone Number (Recommended for settlements)
+          <label className={labelClass}>
+            <Phone className="w-4 h-4 text-blue-400" />
+            Phone Number
+            <span className="text-slate-400 normal-case tracking-normal font-medium">
+              (Recommended for settlements)
+            </span>
           </label>
+
           <input
             type="tel"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             placeholder="+91 98765 00000"
-            className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs font-medium text-slate-900 focus:outline-hidden focus:border-indigo-600"
+            className={inputClass}
           />
         </div>
 
+        {/* Email */}
         <div>
-          <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
-            <Mail className="w-3.5 h-3.5 text-slate-400" />
-            Email (Optional, for settlement report delivery)
+          <label className={labelClass}>
+            <Mail className="w-4 h-4 text-blue-400" />
+            Email
+            <span className="text-slate-400 normal-case tracking-normal font-medium">
+              (Optional)
+            </span>
           </label>
+
           <input
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="vikram@example.com"
-            className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs font-medium text-slate-900 focus:outline-hidden focus:border-indigo-600"
+            className={inputClass}
           />
         </div>
 
-        <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-100">
+        {/* Footer */}
+        <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-700">
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 text-xs font-semibold text-slate-600 hover:text-slate-900 rounded-xl"
+            className="px-4 py-2.5 text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-800 rounded-xl transition-colors"
           >
             Cancel
           </button>
+
           <button
             type="submit"
             disabled={!name.trim()}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 text-white text-xs font-bold shadow-xs transition-all"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 disabled:bg-slate-700 disabled:text-slate-500 disabled:cursor-not-allowed text-white text-sm font-bold shadow-md shadow-blue-600/20 transition-all"
           >
-            <UserPlus className="w-3.5 h-3.5" />
+            <UserPlus className="w-4 h-4" />
             Add to Group
           </button>
         </div>
