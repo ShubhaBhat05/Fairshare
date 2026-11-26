@@ -8,6 +8,8 @@ export interface User {
   avatar: string;
   role: UserRole;
   createdAt: string;
+  age?: number;
+  gender?: string;
 }
 
 export type ParticipantRole = 'admin' | 'member';

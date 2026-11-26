@@ -1,11 +1,57 @@
+
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Mail, Lock, Eye, EyeOff, ArrowRight } from 'lucide-react';
 
 export const SignInPage: React.FC = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
+
+  const navigate = useNavigate();
+
+  const handleSignIn = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setError('');
+
+    try {
+      const storedUsers = JSON.parse(
+        localStorage.getItem('fairshare_users') || '[]'
+      );
+
+      const normalizedEmail = email.trim().toLowerCase();
+
+      const user = storedUsers.find(
+        (u: any) =>
+          u.email?.toLowerCase() === normalizedEmail &&
+          u.password === password
+      );
+
+      if (!user) {
+        setError('Invalid email or password.');
+        return;
+      }
+
+      // Store logged-in user (excluding password)
+      const loggedInUser = {
+        id: user.id,
+        name: user.name,
+        email: user.email,
+        role: user.role || 'USER',
+      };
+
+      localStorage.setItem(
+        'fairshare_logged_in_user',
+        JSON.stringify(loggedInUser)
+      );
+
+      // Temporary frontend login
+      navigate('/dashboard');
+    } catch {
+      setError('Unable to sign in. Please try again.');
+    }
+  };
 
   return (
     <div className="min-h-screen flex items-center justify-center px-4 py-10 bg-[#334155]">
@@ -27,11 +73,11 @@ export const SignInPage: React.FC = () => {
           </div>
 
           <h1 className="text-3xl font-black text-white tracking-tight flex items-center justify-center gap-2">
-  Fairshare
-  <span className="inline-flex items-center justify-center w-9 h-5 leading-none text-[10px] font-extrabold rounded-full bg-blue-500/20 text-blue-300 border border-blue-400/40 uppercase tracking-wider">
-    AI
-  </span>
-</h1>
+            Fairshare
+            <span className="inline-flex items-center justify-center w-9 h-5 leading-none text-[10px] font-extrabold rounded-full bg-blue-500/20 text-blue-300 border border-blue-400/40 uppercase tracking-wider">
+              AI
+            </span>
+          </h1>
 
           <p className="text-slate-300 text-sm mt-2">
             Smart Bill Settlement & Expense Engine
@@ -50,7 +96,8 @@ export const SignInPage: React.FC = () => {
         </div>
 
         {/* Form */}
-        <form className="space-y-5">
+        <form className="space-y-5" onSubmit={handleSignIn}>
+          {/* Email */}
           <div>
             <label className="block text-sm font-semibold text-slate-200 mb-2">
               Email address
@@ -62,13 +109,18 @@ export const SignInPage: React.FC = () => {
               <input
                 type="email"
                 value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  setError('');
+                }}
                 placeholder="you@example.com"
+                required
                 className="w-full bg-white/10 border border-white/20 rounded-xl py-3 pl-11 pr-4 text-white placeholder:text-slate-300/70 [color-scheme:dark] outline-none hover:border-white/35 focus:bg-white/15 focus:border-blue-400 focus:ring-4 focus:ring-blue-500/20 transition-all"
               />
             </div>
           </div>
 
+          {/* Password */}
           <div>
             <div className="flex items-center justify-between mb-2">
               <label className="text-sm font-semibold text-slate-200">
@@ -89,8 +141,12 @@ export const SignInPage: React.FC = () => {
               <input
                 type={showPassword ? 'text' : 'password'}
                 value={password}
-                onChange={(e) => setPassword(e.target.value)}
+                onChange={(e) => {
+                  setPassword(e.target.value);
+                  setError('');
+                }}
                 placeholder="Enter your password"
+                required
                 className="w-full bg-white/10 border border-white/20 rounded-xl py-3 pl-11 pr-12 text-white placeholder:text-slate-300/70 [color-scheme:dark] outline-none hover:border-white/35 focus:bg-white/15 focus:border-blue-400 focus:ring-4 focus:ring-blue-500/20 transition-all"
               />
 
@@ -108,9 +164,17 @@ export const SignInPage: React.FC = () => {
             </div>
           </div>
 
+          {/* Error */}
+          {error && (
+            <div className="p-3 rounded-xl border border-rose-400/30 bg-rose-500/10 text-rose-300 text-sm">
+              {error}
+            </div>
+          )}
+
+          {/* Sign In */}
           <button
             type="submit"
-className="w-full flex items-center justify-center gap-2 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold shadow-lg shadow-slate-950/30 transition-all active:scale-[0.99]"
+            className="w-full flex items-center justify-center gap-2 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold shadow-lg shadow-slate-950/30 transition-all active:scale-[0.99]"
           >
             Sign In
             <ArrowRight className="w-4 h-4" />

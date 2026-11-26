@@ -82,17 +82,47 @@ interface AppContextType {
 const AppContext = createContext<AppContextType | undefined>(undefined);
 
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [users] = useState<User[]>(initialUsers);
-  const [currentUser, setCurrentUser] = useState<User>(() => {
-    const saved = localStorage.getItem('equisplit_user');
-    if (saved) {
-      try {
-        return JSON.parse(saved);
-      } catch (e) {
-        // fallback
+  const [users] = useState<User[]>(() => {
+    const registeredUsers = JSON.parse(localStorage.getItem('fairshare_users') || '[]');
+    const mappedRegisteredUsers = registeredUsers.map((u: any) => ({
+      ...u,
+      id: String(u.id),
+      avatar: u.avatar || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150',
+      role: u.role || 'USER',
+    })) as User[];
+
+    // Combine demo users and registered users without duplicate email addresses.
+    const combined = [...initialUsers];
+    mappedRegisteredUsers.forEach((registeredUser) => {
+      if (!combined.some((u) => u.email?.toLowerCase() === registeredUser.email?.toLowerCase())) {
+        combined.push(registeredUser);
       }
+    });
+    return combined;
+  });
+
+  const [currentUser, setCurrentUser] = useState<User>(() => {
+    const authSaved = localStorage.getItem('fairshare_logged_in_user');
+    const legacySaved = localStorage.getItem('equisplit_user');
+
+    try {
+      if (authSaved) {
+        const parsed = JSON.parse(authSaved);
+        const matchedUser = initialUsers.find(
+          (u) => u.email?.toLowerCase() === parsed.email?.toLowerCase()
+        );
+        return (matchedUser || {
+          ...parsed,
+          id: String(parsed.id),
+          avatar: parsed.avatar || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150',
+          role: parsed.role || 'USER',
+        }) as User;
+      }
+      if (legacySaved) return JSON.parse(legacySaved);
+    } catch (e) {
+      // Fall back to the default demo user if saved data cannot be read.
     }
-    return initialUsers[0]; // Shubha by default
+    return initialUsers[0];
   });
 
   const [groups, setGroups] = useState<Group[]>(() => {
@@ -129,6 +159,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // Sync to localStorage
   useEffect(() => {
     localStorage.setItem('equisplit_user', JSON.stringify(currentUser));
+    localStorage.setItem('fairshare_logged_in_user', JSON.stringify({
+      id: currentUser.id,
+      name: currentUser.name,
+      email: currentUser.email,
+      role: currentUser.role,
+      avatar: currentUser.avatar,
+    }));
   }, [currentUser]);
 
   useEffect(() => {
