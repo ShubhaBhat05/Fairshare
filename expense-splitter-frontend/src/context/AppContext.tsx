@@ -39,7 +39,8 @@ interface AppContextType {
   archiveGroup: (groupId: string) => void;
   addGuestToGroup: (groupId: string, guestData: { name: string; phone?: string; email?: string }) => Participant;
   inviteUserToGroup: (groupId: string, userId: string) => void;
-
+ acceptGroupInvitation: (groupId: string) => void;
+  declineGroupInvitation: (groupId: string) => void;  
   // Expense actions
   addExpense: (expenseData: Omit<Expense, 'id' | 'createdAt' | 'createdById'>) => Expense;
   deleteExpense: (expenseId: string) => void;
@@ -260,45 +261,102 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const inviteUserToGroup = (groupId: string, userId: string) => {
-    const targetUser = users.find((u) => u.id === userId);
-    if (!targetUser) return;
+  const targetUser = users.find((u) => u.id === userId);
+  const targetGroup = groups.find((g) => g.id === groupId);
 
-    setGroups((prev) =>
-      prev.map((g) => {
-        if (g.id === groupId) {
-          const already = g.participants.some((p) => p.userId === userId);
-          if (already) return g;
+  if (!targetUser || !targetGroup) return;
 
-          const newPart: Participant = {
-            id: `p-${targetUser.name.toLowerCase()}-${Date.now().toString().slice(-4)}`,
-            userId: targetUser.id,
-            name: targetUser.name,
-            email: targetUser.email,
-            avatar: targetUser.avatar,
-            isGuest: false,
-            role: 'member',
-            status: 'active',
-            joinedAt: new Date().toISOString(),
-          };
+  // Prevent duplicate invitations or memberships
+  const alreadyExists = targetGroup.participants.some(
+    (p) => p.userId === userId
+  );
 
-          return {
-            ...g,
-            participants: [...g.participants, newPart],
-          };
-        }
-        return g;
-      })
-    );
+  if (alreadyExists) return;
 
-    pushNotification({
-      userId,
-      type: 'GROUP_INVITE',
-      title: 'Added to Group',
-      message: `${currentUser.name} added you to group!`,
-      groupId,
-    });
+  const newParticipant: Participant = {
+    id: `p-${targetUser.name.toLowerCase().replace(/\s+/g, '')}-${Date.now().toString().slice(-4)}`,
+    userId: targetUser.id,
+    name: targetUser.name,
+    email: targetUser.email,
+    avatar: targetUser.avatar,
+    isGuest: false,
+    role: 'member',
+    status: 'invited',
+    joinedAt: new Date().toISOString(),
   };
 
+  setGroups((prev) =>
+    prev.map((g) =>
+      g.id === groupId
+        ? {
+            ...g,
+            participants: [...g.participants, newParticipant],
+          }
+        : g
+    )
+  );
+
+  pushNotification({
+    userId,
+    type: 'GROUP_INVITE',
+    title: 'Group Invitation',
+    message: `${currentUser.name} invited you to join "${targetGroup.name}".`,
+    groupId,
+  });
+};
+const acceptGroupInvitation = (groupId: string) => {
+  setGroups((prev) =>
+    prev.map((g) =>
+      g.id === groupId
+        ? {
+            ...g,
+            participants: g.participants.map((p) =>
+              p.userId === currentUser.id && p.status === 'invited'
+                ? { ...p, status: 'active' }
+                : p
+            ),
+          }
+        : g
+    )
+  );
+
+  setNotifications((prev) =>
+    prev.map((n) =>
+      n.userId === currentUser.id &&
+      n.groupId === groupId &&
+      n.type === 'GROUP_INVITE'
+        ? { ...n, isRead: true, title: 'Invitation Accepted' }
+        : n
+    )
+  );
+};
+
+const declineGroupInvitation = (groupId: string) => {
+  setGroups((prev) =>
+    prev.map((g) =>
+      g.id === groupId
+        ? {
+            ...g,
+            participants: g.participants.map((p) =>
+              p.userId === currentUser.id && p.status === 'invited'
+                ? { ...p, status: 'declined' }
+                : p
+            ),
+          }
+        : g
+    )
+  );
+
+  setNotifications((prev) =>
+    prev.map((n) =>
+      n.userId === currentUser.id &&
+      n.groupId === groupId &&
+      n.type === 'GROUP_INVITE'
+        ? { ...n, isRead: true, title: 'Invitation Declined' }
+        : n
+    )
+  );
+};
   // Expense actions
   const addExpense = (expenseData: Omit<Expense, 'id' | 'createdAt' | 'createdById'>): Expense => {
     const newExpense: Expense = {
@@ -586,6 +644,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         archiveGroup,
         addGuestToGroup,
         inviteUserToGroup,
+        acceptGroupInvitation,
+        declineGroupInvitation,
         addExpense,
         deleteExpense,
         reportPayment,
