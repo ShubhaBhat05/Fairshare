@@ -1,59 +1,108 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-@theme {
-  --color-brand-50: #eef2ff;
-  --color-brand-100: #e0e7ff;
-  --color-brand-200: #c7d2fe;
-  --color-brand-500: #6366f1;
-  --color-brand-600: #4f46e5;
-  --color-brand-700: #4338ca;
-  --color-brand-900: #1e1b4b;
-
-  --color-surface: #ffffff;
-  --color-background: #f8fafc;
-  --color-border: #e2e8f0;
-
-  --color-success: #059669;
-  --color-danger: #dc2626;
-  --color-warning: #d97706;
-
-  --color-text-primary: #0f172a;
-  --color-text-secondary: #64748b;
+@layer base {
+  body {
+    @apply text-slate-100 antialiased font-sans selection:bg-purple-600 selection:text-white;
+    min-height: 100vh;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    background-color: #0d1224;
+    background-image: 
+      radial-gradient(circle at 12% 12%, rgba(99, 102, 241, 0.24) 0%, transparent 45%),
+      radial-gradient(circle at 88% 14%, rgba(236, 72, 153, 0.22) 0%, transparent 45%),
+      radial-gradient(circle at 50% 40%, rgba(139, 92, 246, 0.18) 0%, transparent 55%),
+      radial-gradient(circle at 85% 85%, rgba(16, 185, 129, 0.18) 0%, transparent 45%),
+      radial-gradient(circle at 15% 85%, rgba(6, 182, 212, 0.20) 0%, transparent 45%);
+    background-attachment: fixed;
+  }
 }
 
-:root {
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
-    "Segoe UI", sans-serif;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  color: #0f172a;
-  background: #f8fafc;
+/* Custom sleek portfolio scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
 }
 
-* {
-  box-sizing: border-box;
+::-webkit-scrollbar-track {
+  background: rgba(13, 18, 36, 0.8);
 }
 
-body {
-  margin: 0;
-  min-width: 320px;
-  min-height: 100vh;
+::-webkit-scrollbar-thumb {
+  background: rgba(99, 102, 241, 0.4);
+  border-radius: 9999px;
+  border: 2px solid rgba(13, 18, 36, 0.8);
 }
 
-button,
-input,
-textarea,
-select {
-  font: inherit;
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(168, 85, 247, 0.6);
 }
 
-button {
-  cursor: pointer;
+/* Frosted glass bento cards */
+.glass-card {
+  background: rgba(22, 29, 51, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5), 0 0 20px -5px rgba(99, 102, 241, 0.1);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-#root {
-  min-height: 100vh;
+.glass-card:hover {
+  border-color: rgba(139, 92, 246, 0.35);
+  box-shadow: 0 14px 40px -10px rgba(0, 0, 0, 0.6), 0 0 25px -2px rgba(139, 92, 246, 0.2);
+}
+
+/* Glass card variations with vibrant colorful tints */
+.glass-card-indigo {
+  background: linear-gradient(135deg, rgba(30, 27, 75, 0.75) 0%, rgba(22, 29, 51, 0.72) 100%);
+  border: 1px solid rgba(129, 140, 248, 0.25);
+}
+
+.glass-card-emerald {
+  background: linear-gradient(135deg, rgba(6, 78, 59, 0.6) 0%, rgba(22, 29, 51, 0.72) 100%);
+  border: 1px solid rgba(52, 211, 153, 0.25);
+}
+
+.glass-card-rose {
+  background: linear-gradient(135deg, rgba(136, 19, 55, 0.6) 0%, rgba(22, 29, 51, 0.72) 100%);
+  border: 1px solid rgba(251, 113, 133, 0.25);
+}
+
+.glass-card-amber {
+  background: linear-gradient(135deg, rgba(120, 53, 15, 0.6) 0%, rgba(22, 29, 51, 0.72) 100%);
+  border: 1px solid rgba(251, 191, 36, 0.25);
+}
+
+.glass-card-cyan {
+  background: linear-gradient(135deg, rgba(22, 78, 99, 0.6) 0%, rgba(22, 29, 51, 0.72) 100%);
+  border: 1px solid rgba(34, 211, 238, 0.25);
+}
+
+/* Trendy colorful gradient text */
+.text-gradient-aurora {
+  background: linear-gradient(135deg, #818cf8 0%, #c084fc 40%, #f472b6 80%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-emerald {
+  background: linear-gradient(135deg, #34d399 0%, #2dd4bf 50%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-sunset {
+  background: linear-gradient(135deg, #fbbf24 0%, #fb923c 50%, #f43f5e 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Floating ambient glow effects */
+.ambient-glow-purple {
+  filter: drop-shadow(0 0 16px rgba(168, 85, 247, 0.35));
+}
+
+.ambient-glow-blue {
+  filter: drop-shadow(0 0 16px rgba(59, 130, 246, 0.35));
 }
