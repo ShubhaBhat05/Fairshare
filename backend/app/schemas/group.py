@@ -3,8 +3,8 @@ from datetime import datetime
 from uuid import UUID
 from typing import Literal
 
-from pydantic import BaseModel, Field, ConfigDict
-from pydantic import model_validator
+from pydantic import BaseModel, Field, ConfigDict, model_validator
+
 
 GroupCategory = Literal[
     "Trip",
@@ -13,7 +13,10 @@ GroupCategory = Literal[
     "Project",
     "Family",
     "Event",
+    "Other",
 ]
+
+GroupCurrency = Literal["INR", "USD", "EUR", "GBP"]
 
 
 class GroupCreateRequest(BaseModel):
@@ -21,6 +24,8 @@ class GroupCreateRequest(BaseModel):
     description: str | None = Field(default=None, max_length=1000)
     category: GroupCategory
     cover_image_url: str | None = None
+    currency: GroupCurrency = "INR"
+    banner_color: str | None = None
 
 
 class GroupResponse(BaseModel):
@@ -31,6 +36,8 @@ class GroupResponse(BaseModel):
     description: str | None
     category: str
     cover_image_url: str | None
+    currency: str
+    banner_color: str | None
     is_archived: bool
     created_by: UUID
     created_at: datetime
@@ -39,6 +46,8 @@ class GroupResponse(BaseModel):
 class GroupCreateResponse(BaseModel):
     message: str
     group: GroupResponse
+
+
 class GroupParticipantResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
@@ -48,11 +57,13 @@ class GroupParticipantResponse(BaseModel):
     member_type: str
     role: str
     joined_at: datetime
-
+    name: str | None = None
+    email: str | None = None
 
 class GroupDetailsResponse(GroupResponse):
     participants: list[GroupParticipantResponse]
-    
+
+
 class ParticipantCreateRequest(BaseModel):
     member_type: Literal["registered", "guest"]
     email: str | None = None

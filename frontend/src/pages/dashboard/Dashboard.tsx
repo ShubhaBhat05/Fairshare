@@ -12,8 +12,7 @@ import {
   CreditCard,
   CheckCircle2,
   AlertCircle,
-  Sparkles,
-  ArrowRight,
+    ArrowRight,
 } from 'lucide-react';
 import {
   ResponsiveContainer,
@@ -61,6 +60,8 @@ export const Dashboard: React.FC = () => {
   const myExpenses = expenses.slice(0, 5);
 
   // Collect settlement suggestions where current user is involved
+  
+  // Collect settlement suggestions where current user is involved
   const actionableSettlements: {
     groupId: string;
     groupName: string;
@@ -72,32 +73,47 @@ export const Dashboard: React.FC = () => {
     currency: string;
     isPayer: boolean;
     isReceiver: boolean;
+    hasPendingReport: boolean;
   }[] = [];
 
   groups.forEach((grp) => {
     const suggestions = getGroupSettlementSuggestions(grp.id);
+
     const myPart = grp.participants.find(
-      (p) => p.userId === currentUser.id || p.name.toLowerCase() === currentUser.name.toLowerCase()
+      (p) =>
+        p.userId === currentUser.id ||
+        p.name.toLowerCase() === currentUser.name.toLowerCase()
     );
+
     if (!myPart) return;
 
     suggestions.forEach((s) => {
       const isPayer = s.fromId === myPart.id;
       const isReceiver = s.toId === myPart.id;
-      if (isPayer || isReceiver) {
-        actionableSettlements.push({
-          groupId: grp.id,
-          groupName: grp.name,
-          fromId: s.fromId,
-          fromName: s.fromName,
-          toId: s.toId,
-          toName: s.toName,
-          amount: s.amount,
-          currency: grp.currency,
-          isPayer,
-          isReceiver,
-        });
-      }
+
+      if (!isPayer && !isReceiver) return;
+
+      const hasPendingReport = settlements.some(
+        (payment) =>
+          payment.groupId === grp.id &&
+          payment.payerId === s.fromId &&
+          payment.receiverId === s.toId &&
+          payment.status === 'REPORTED'
+      );
+
+      actionableSettlements.push({
+        groupId: grp.id,
+        groupName: grp.name,
+        fromId: s.fromId,
+        fromName: s.fromName,
+        toId: s.toId,
+        toName: s.toName,
+        amount: s.amount,
+        currency: grp.currency,
+        isPayer,
+        isReceiver,
+        hasPendingReport,
+      });
     });
   });
 
@@ -108,68 +124,61 @@ export const Dashboard: React.FC = () => {
     return receiverPart?.userId === currentUser.id && s.status === 'REPORTED';
   });
 
-  // Monthly spending trend data
-  const chartData = [
-    { month: 'Oct', spent: 3200 },
-    { month: 'Nov', spent: 5800 },
-    { month: 'Dec', spent: 8900 },
-    { month: 'Jan', spent: 6400 },
-    { month: 'Feb', spent: 10000 },
-  ];
+ // Dynamic monthly spending trend from actual group expenses
+const chartData = (() => {
+  const today = new Date();
 
-  return (
-    <div className="space-y-6 sm:space-y-8 animate-in fade-in duration-300">
-      {/* Personalized Greeting & Bento Hero Banner */}
-      <div className="relative overflow-hidden glass-card rounded-3xl p-6 sm:p-8 border border-white/15 shadow-2xl">
-        <div className="absolute top-0 right-0 w-80 h-80 bg-gradient-to-br from-indigo-500/20 via-purple-500/20 to-pink-500/10 rounded-full blur-3xl pointer-events-none" />
-        
-        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div className="flex items-center gap-4 sm:gap-5">
-            <div className="relative">
-              <RelatableImage
-                src={currentUser.avatar}
-                alt={currentUser.name}
-                type="avatar"
-                className="w-16 h-16 rounded-2xl object-cover ring-4 ring-purple-400/50 shadow-xl shadow-purple-500/20 shrink-0"
-              />
-              <div className="absolute -bottom-1 -right-1 w-5 h-5 bg-emerald-400 rounded-full border-2 border-[#0d1224] flex items-center justify-center">
-                <span className="w-1.5 h-1.5 bg-white rounded-full animate-ping" />
-              </div>
-            </div>
-            <div>
-              <div className="flex items-center gap-2.5 flex-wrap">
-                <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
-                  Welcome back, <span className="text-gradient-aurora">{currentUser.name}</span>!
-                </h1>
-                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider bg-gradient-to-r from-purple-500/25 to-pink-500/25 text-purple-300 border border-purple-400/40">
-                  {currentUser.role === 'ADMIN' ? 'Platform Admin' : 'Active Member'}
-                </span>
-              </div>
-              <p className="text-xs sm:text-sm text-slate-300 mt-1 font-medium">
-                Live balances, greedy settlement suggestions, and group audit logs for <strong className="text-purple-300">{currentUser.name}</strong>.
-              </p>
-            </div>
-          </div>
+  // Include the current month and previous five months
+  const months = Array.from({ length: 6 }, (_, index) => {
+    const monthDate = new Date(
+      today.getFullYear(),
+      today.getMonth() - 5 + index,
+      1
+    );
 
-          <div className="flex flex-wrap items-center gap-3">
-            <button
-              onClick={openAddExpense}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-500 hover:to-pink-500 text-white text-xs sm:text-sm font-black shadow-xl shadow-purple-600/30 transition-all hover:scale-105 active:scale-95 border border-purple-300/30"
-            >
-              <PlusCircle className="w-4 h-4" />
-              Add Expense
-            </button>
-            <button
-              onClick={() => setIsCreateGroupOpen(true)}
-              className="inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-white/[0.08] hover:bg-white/[0.14] text-white text-xs sm:text-sm font-bold transition-all border border-white/15 backdrop-blur-md shadow-md"
-            >
-              <Users className="w-4 h-4 text-cyan-400" />
-              New Group
-            </button>
-          </div>
-        </div>
-      </div>
+    return {
+      key: `${monthDate.getFullYear()}-${String(
+        monthDate.getMonth() + 1
+      ).padStart(2, '0')}`,
+      month: monthDate.toLocaleDateString('en-IN', {
+        month: 'short',
+      }),
+      spent: 0,
+    };
+  });
 
+  const monthTotals = new Map(
+    months.map((month) => [month.key, 0])
+  );
+
+  // Include expenses belonging to the user's current groups
+  const groupIds = new Set(groups.map((group) => group.id));
+
+  expenses.forEach((expense) => {
+    if (!groupIds.has(expense.groupId) || !expense.date) {
+      return;
+    }
+
+    // Expected date format: YYYY-MM-DD
+    const monthKey = String(expense.date).slice(0, 7);
+
+    if (monthTotals.has(monthKey)) {
+      const amount = Number(expense.totalAmount) || 0;
+
+      monthTotals.set(
+        monthKey,
+        (monthTotals.get(monthKey) || 0) + amount
+      );
+    }
+  });
+
+  return months.map((month) => ({
+    month: month.month,
+    spent: Number((monthTotals.get(month.key) || 0).toFixed(2)),
+  }));
+})();
+return (
+  <div className="space-y-6 sm:space-y-8 animate-in fade-in duration-300">
       {/* Action Required: Pending Payment Confirmations Alert */}
       {pendingApprovals.length > 0 && (
         <div className="glass-card-amber rounded-3xl p-5 sm:p-6 shadow-2xl relative overflow-hidden">
@@ -211,7 +220,7 @@ export const Dashboard: React.FC = () => {
                       <div className="text-sm font-black text-white">
                         {payerPart?.name} reported paying {grp?.currency || '₹'}{stl.paidAmount}
                       </div>
-                      <div className="text-xs font-medium text-slate-300">
+                      <div className="text-xs font-medium text-slate-200">
                         {stl.paymentMethod} {stl.referenceId ? `• Ref: ${stl.referenceId}` : ''}
                       </div>
                     </div>
@@ -264,7 +273,7 @@ export const Dashboard: React.FC = () => {
               {financials.netBalance > 0 ? '+' : ''}
               {formatMoney(financials.netBalance)}
             </div>
-            <p className="text-xs font-medium text-slate-300 mt-1">
+            <p className="text-xs font-medium text-slate-200 mt-1">
               {financials.netBalance > 0
                 ? 'You are net receivable from groups'
                 : financials.netBalance < 0
@@ -347,26 +356,26 @@ export const Dashboard: React.FC = () => {
                   Volume Analysis
                 </span>
               </h3>
-              <p className="text-xs font-medium text-slate-300 mt-0.5">Historical group expenditure curve</p>
+              <p className="text-xs font-medium text-slate-200 mt-0.5">Historical group expenditure curve</p>
             </div>
             <Link to="/analytics" className="text-xs font-extrabold text-purple-400 hover:text-purple-300 flex items-center gap-1">
               Full Analytics <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
 
-          <div className="h-68 w-full">
+          <div className="h-64 sm:h-72 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={chartData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
                 <defs>
                   <linearGradient id="spendGradientAurora" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="5%" stopColor="#818cf8" stopOpacity={0.6} />
-                    <stop offset="50%" stopColor="#c084fc" stopOpacity={0.25} />
+                    <stop offset="50%" stopColor="#D946EF" stopOpacity={0.25} />
                     <stop offset="95%" stopColor="#38bdf8" stopOpacity={0.0} />
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="rgba(255, 255, 255, 0.08)" />
-                <XAxis dataKey="month" stroke="#94a3b8" fontSize={12} fontWeight={600} tickLine={false} />
-                <YAxis stroke="#94a3b8" fontSize={12} fontWeight={600} tickLine={false} tickFormatter={(v) => `₹${v}`} />
+                <XAxis dataKey="month" stroke="#94A3B8" fontSize={12} fontWeight={600} tickLine={false} />
+                <YAxis stroke="#94A3B8" fontSize={12} fontWeight={600} tickLine={false} tickFormatter={(v) => `₹${v}`} />
                 <Tooltip
                   formatter={(val: any) => [`₹${val}`, 'Expenditure Volume']}
                   contentStyle={{
@@ -382,7 +391,7 @@ export const Dashboard: React.FC = () => {
                 <Area
                   type="monotone"
                   dataKey="spent"
-                  stroke="#c084fc"
+                  stroke="#D946EF"
                   strokeWidth={3}
                   fillOpacity={1}
                   fill="url(#spendGradientAurora)"
@@ -398,7 +407,7 @@ export const Dashboard: React.FC = () => {
             <div className="flex items-center justify-between mb-4">
               <div>
                 <h3 className="text-base font-black text-white">Settlement Suggestions</h3>
-                <p className="text-xs font-medium text-slate-300">Greedy minimum transaction paths</p>
+                <p className="text-xs font-medium text-slate-200">Greedy minimum transaction paths</p>
               </div>
               <Link to="/settlements" className="text-xs font-extrabold text-purple-400 hover:underline">
                 View All
@@ -407,7 +416,7 @@ export const Dashboard: React.FC = () => {
 
             <div className="space-y-3">
               {actionableSettlements.length === 0 ? (
-                <div className="py-8 text-center text-xs text-slate-300 font-bold">
+                <div className="py-8 text-center text-xs text-slate-200 font-bold">
                   <CheckCircle2 className="w-10 h-10 text-emerald-400 mx-auto mb-2" />
                   All your active groups are fully settled!
                 </div>
@@ -434,27 +443,35 @@ export const Dashboard: React.FC = () => {
                       </span>
                     </div>
 
-                    <div className="flex items-center justify-between text-xs text-slate-400 pt-2 border-t border-white/10">
+                    <div className="flex items-center justify-between text-xs text-slate-200 pt-2 border-t border-white/10">
                       <span className="font-medium text-slate-300">{item.groupName}</span>
-                      {item.isPayer && (
-                        <button
-                          onClick={() =>
-                            setActiveReportModal({
-                              isOpen: true,
-                              groupId: item.groupId,
-                              payerId: item.fromId,
-                              payerName: item.fromName,
-                              receiverId: item.toId,
-                              receiverName: item.toName,
-                              suggestedAmount: item.amount,
-                              currency: item.currency,
-                            })
-                          }
-                          className="px-3 py-1.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-extrabold hover:from-indigo-500 hover:to-purple-500 transition-all shadow-md shadow-purple-600/20"
-                        >
-                          I Have Paid
-                        </button>
-                      )}
+                      
+{item.isPayer && (
+  item.hasPendingReport ? (
+    <span className="px-3 py-1.5 rounded-xl bg-amber-500/15 text-amber-300 border border-amber-400/30 font-extrabold text-xs">
+      Payment Reported · Awaiting Confirmation
+    </span>
+  ) : (
+    <button
+      onClick={() =>
+        setActiveReportModal({
+          isOpen: true,
+          groupId: item.groupId,
+          payerId: item.fromId,
+          payerName: item.fromName,
+          receiverId: item.toId,
+          receiverName: item.toName,
+          suggestedAmount: item.amount,
+          currency: item.currency,
+        })
+      }
+      className="px-3 py-1.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-extrabold hover:from-indigo-500 hover:to-purple-500 transition-all shadow-md shadow-purple-600/20"
+    >
+      I Have Paid
+    </button>
+  )
+)}
+
                     </div>
                   </div>
                 ))
@@ -478,7 +495,7 @@ export const Dashboard: React.FC = () => {
         <div className="flex items-center justify-between mb-5">
           <div>
             <h3 className="text-base font-black text-white">Your Expense Circles</h3>
-            <p className="text-xs font-medium text-slate-300">Active circles sharing expenses</p>
+            <p className="text-xs font-medium text-slate-200">Active circles sharing expenses</p>
           </div>
           <Link to="/groups" className="text-xs font-extrabold text-purple-400 hover:underline">
             View All Groups &rarr;
@@ -487,7 +504,11 @@ export const Dashboard: React.FC = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {groups.slice(0, 3).map((grp) => {
-            const fallbackType = grp.id.includes('goa') ? 'beach' : grp.id.includes('roommates') ? 'roommates' : 'dinner';
+            const fallbackType = grp.id.includes('goa')
+              ? 'beach'
+              : grp.id.includes('roommates')
+              ? 'roommates'
+              : 'dinner';
             return (
               <Link
                 key={grp.id}
@@ -511,11 +532,11 @@ export const Dashboard: React.FC = () => {
                   <h4 className="font-black text-sm text-white group-hover:text-purple-300 transition-colors">
                     {grp.name}
                   </h4>
-                  <p className="text-xs text-slate-300 mt-1 line-clamp-1 font-medium">
+                  <p className="text-xs text-slate-200 mt-1 line-clamp-1 font-medium">
                     {grp.description}
                   </p>
                   <div className="mt-3 flex items-center justify-between text-xs pt-2 border-t border-white/10">
-                    <span className="text-slate-400 font-medium">{grp.participants.length} members</span>
+                    <span className="text-slate-300 font-medium">{grp.participants.length} members</span>
                     <span className="font-black text-purple-400 group-hover:translate-x-1 transition-transform flex items-center gap-1">
                       Open Ledger &rarr;
                     </span>
@@ -532,7 +553,7 @@ export const Dashboard: React.FC = () => {
         <div className="flex items-center justify-between mb-4">
           <div>
             <h3 className="text-base font-black text-white">Recent Group Expenses</h3>
-            <p className="text-xs font-medium text-slate-300">Audit trail of transactions across groups</p>
+            <p className="text-xs font-medium text-slate-200">Audit trail of transactions across groups</p>
           </div>
           <Link to="/expenses" className="text-xs font-extrabold text-purple-400 hover:text-purple-300">
             View All ({expenses.length}) &rarr;
@@ -542,7 +563,7 @@ export const Dashboard: React.FC = () => {
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="border-b border-white/10 text-slate-300 font-black uppercase tracking-wider bg-white/[0.04]">
+              <tr className="border-b border-white/10 text-slate-200 font-black uppercase tracking-wider bg-white/[0.04]">
                 <th className="py-3 px-3">Expense</th>
                 <th className="py-3 px-3">Group</th>
                 <th className="py-3 px-3">Category</th>
@@ -560,7 +581,7 @@ export const Dashboard: React.FC = () => {
                   <tr key={exp.id} className="hover:bg-white/[0.06] transition-colors">
                     <td className="py-3.5 px-3">
                       <div className="font-black text-white text-sm">{exp.title}</div>
-                      <div className="text-[11px] text-slate-400">{exp.date}</div>
+                      <div className="text-[11px] text-slate-300">{exp.date}</div>
                     </td>
                     <td className="py-3.5 px-3 font-bold text-slate-300">
                       {grp?.name || 'Group'}
@@ -596,10 +617,7 @@ export const Dashboard: React.FC = () => {
       </div>
 
       {/* Modals */}
-      <CreateGroupModal
-        isOpen={isCreateGroupOpen}
-        onClose={() => setIsCreateGroupOpen(false)}
-      />
+      <CreateGroupModal isOpen={isCreateGroupOpen} onClose={() => setIsCreateGroupOpen(false)} />
 
       {activeReportModal && (
         <ReportPaymentModal

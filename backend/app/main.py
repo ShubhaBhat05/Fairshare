@@ -5,7 +5,7 @@ from sqlalchemy import text
 from app.api.routes.expenses import router as expenses_router
 from app.database import engine
 from app.api.routes.auth import router as auth_router
-
+from app.api.routes.users import router as users_router
 from app.api.routes.groups import router as groups_router
 app = FastAPI(
     title="Expense Splitter API",
@@ -28,6 +28,7 @@ app.add_middleware(
 app.include_router(auth_router)
 app.include_router(groups_router)
 app.include_router(expenses_router)
+app.include_router(users_router)
 # 3. Homepage
 @app.get("/")
 def home():

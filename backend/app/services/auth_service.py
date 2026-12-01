@@ -1,4 +1,3 @@
-
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
@@ -8,7 +7,7 @@ from app.schemas.auth import RegisterRequest
 from app.core.security import (
     hash_password,
     verify_password,
-    create_access_token
+    create_access_token,
 )
 
 
@@ -25,7 +24,8 @@ def register_user(db: Session, data: RegisterRequest) -> User:
     user = User(
         full_name=data.name,
         email=email,
-        password_hash=hash_password(data.password)
+        phone=data.phone,
+        password_hash=hash_password(data.password),
     )
 
     db.add(user)
@@ -61,6 +61,9 @@ def login_user(db: Session, email: str, password: str):
         "user": {
             "id": user.id,
             "name": user.full_name,
-            "email": user.email
-        }
+            "email": user.email,
+            "phone": user.phone,
+            "age": user.age,
+            "gender": user.gender,
+        },
     }

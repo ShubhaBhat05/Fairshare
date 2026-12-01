@@ -2,7 +2,7 @@
 import uuid
 from datetime import datetime
 
-from sqlalchemy import String, Boolean, DateTime, func
+from sqlalchemy import String, Boolean, DateTime, Integer, func
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -28,6 +28,21 @@ class User(Base):
         unique=True,
         index=True,
         nullable=False
+    )
+
+    phone: Mapped[str | None] = mapped_column(
+        String(20),
+        nullable=True
+    )
+
+    age: Mapped[int | None] = mapped_column(
+        Integer,
+        nullable=True
+    )
+
+    gender: Mapped[str | None] = mapped_column(
+        String(30),
+        nullable=True
     )
 
     password_hash: Mapped[str] = mapped_column(

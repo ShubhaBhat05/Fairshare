@@ -1,11 +1,12 @@
 
 import uuid
-from datetime import datetime
+from datetime import datetime, date
 
 from sqlalchemy import (
     String,
     Text,
     DateTime,
+    Date,
     ForeignKey,
     Numeric,
     CheckConstraint,
@@ -38,6 +39,12 @@ class Expense(Base):
         nullable=False,
     )
 
+    category: Mapped[str] = mapped_column(
+        String(50),
+        nullable=False,
+        server_default="Other",
+    )
+
     notes: Mapped[str | None] = mapped_column(
         Text,
         nullable=True,
@@ -46,6 +53,17 @@ class Expense(Base):
     total_amount: Mapped[float] = mapped_column(
         Numeric(12, 2),
         nullable=False,
+    )
+
+    expense_date: Mapped[date] = mapped_column(
+        Date,
+        nullable=False,
+        server_default=func.current_date(),
+    )
+
+    receipt_url: Mapped[str | None] = mapped_column(
+        Text,
+        nullable=True,
     )
 
     paid_by_participant_id: Mapped[uuid.UUID] = mapped_column(

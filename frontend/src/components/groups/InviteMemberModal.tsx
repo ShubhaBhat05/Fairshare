@@ -44,35 +44,58 @@ export const InviteMemberModal: React.FC<InviteMemberModalProps> = ({
       <div className="space-y-4">
         {/* Search input */}
         <div className="relative">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="text"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Search by name or email..."
-            className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-9 pr-3.5 py-2.5 text-xs sm:text-sm font-medium text-slate-900 focus:outline-hidden focus:border-indigo-600"
+            aria-label="Search by name or email"
+            className="w-full h-11 bg-white border border-slate-300 rounded-xl pl-10 pr-3.5 text-sm font-medium text-slate-900 placeholder:text-slate-400 shadow-xs transition focus:outline-hidden focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/30"
           />
         </div>
 
+        {/* Result count */}
+        {filteredUsers.length > 0 && (
+          <p className="text-xs font-semibold text-slate-300">
+            Available users ({filteredUsers.length})
+          </p>
+        )}
+
         {/* User list */}
-        <div className="max-h-60 overflow-y-auto space-y-2 divide-y divide-slate-100">
+        <div className="max-h-72 overflow-y-auto space-y-2 pr-1">
           {filteredUsers.length === 0 ? (
-            <div className="text-center py-6 text-xs text-slate-400">
-              {searchTerm ? 'No matching users found' : 'All available users already in this group!'}
+            <div className="flex flex-col items-center gap-3 text-center px-4 py-8 rounded-xl border border-dashed border-slate-600">
+              <span className="flex items-center justify-center w-10 h-10 rounded-full bg-slate-700/60 text-slate-300">
+                {searchTerm ? <Search className="w-5 h-5" /> : <Check className="w-5 h-5" />}
+              </span>
+              <p className="text-sm font-medium text-slate-300">
+                {searchTerm ? 'No matching users found' : 'All available users already in this group!'}
+              </p>
             </div>
           ) : (
             filteredUsers.map((u) => (
-              <div key={u.id} className="pt-2 flex items-center justify-between">
-                <div className="flex items-center gap-2.5">
-                  <img src={u.avatar} alt={u.name} className="w-8 h-8 rounded-lg object-cover" />
-                  <div>
-                    <h4 className="text-xs font-semibold text-slate-800">{u.name}</h4>
-                    <p className="text-[10px] text-slate-400">{u.email}</p>
+              <div
+                key={u.id}
+                className="flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-700 bg-slate-800/60 hover:bg-slate-800 hover:border-indigo-500/60 transition-colors"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <img
+                    src={u.avatar}
+                    alt={u.name}
+                    className="w-10 h-10 shrink-0 rounded-full object-cover ring-2 ring-slate-600"
+                  />
+                  <div className="min-w-0">
+                    <h4 className="text-sm font-semibold text-white truncate">{u.name}</h4>
+                    <p className="text-xs text-slate-400 truncate">{u.email}</p>
+                    <p className="text-xs text-slate-300 tabular-nums truncate">
+                      {u.phone || 'No phone number'}
+                    </p>
                   </div>
                 </div>
                 <button
                   onClick={() => handleInvite(u.id)}
-                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-600 hover:text-white transition-colors text-xs font-semibold"
+                  className="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-indigo-600 text-white hover:bg-indigo-500 shadow-sm transition-colors text-xs font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400"
                 >
                   <UserPlus className="w-3.5 h-3.5" />
                   Invite
@@ -82,10 +105,10 @@ export const InviteMemberModal: React.FC<InviteMemberModalProps> = ({
           )}
         </div>
 
-        <div className="pt-3 border-t border-slate-100 flex justify-end">
+        <div className="pt-4 border-t border-slate-700 flex justify-end">
           <button
             onClick={onClose}
-            className="px-4 py-2 text-xs font-semibold text-slate-600 hover:text-slate-900 rounded-xl"
+            className="w-full sm:w-auto h-10 px-6 text-sm font-semibold text-slate-200 border border-slate-600 hover:bg-slate-700 hover:text-white rounded-xl transition-colors"
           >
             Done
           </button>

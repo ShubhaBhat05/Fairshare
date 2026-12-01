@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { Modal } from '../common/Modal';
@@ -60,26 +61,32 @@ export const ReportPaymentModal: React.FC<ReportPaymentModalProps> = ({
       maxWidth="md"
     >
       <form onSubmit={handleSubmit} className="space-y-4">
-        <div className="bg-indigo-50/60 border border-indigo-100 rounded-xl p-3.5 flex items-center justify-between text-xs">
+        {/* Payer / Receiver */}
+        <div className="bg-gradient-to-r from-violet-100 via-fuchsia-100 to-indigo-100 border border-violet-200 rounded-2xl p-4 flex items-center justify-between text-sm shadow-sm">
           <div>
-            <span className="text-slate-500">Payer:</span>{' '}
-            <strong className="text-slate-900">{payerName}</strong>
+            <span className="text-violet-700 font-bold text-sm">Payer:</span>{' '}
+            <strong className="text-slate-900 text-base">{payerName}</strong>
           </div>
-          <span className="text-slate-300">→</span>
+
+          <span className="text-violet-500 font-bold text-base">→</span>
+
           <div>
-            <span className="text-slate-500">Receiver:</span>{' '}
-            <strong className="text-indigo-700">{receiverName}</strong>
+            <span className="text-fuchsia-700 font-bold text-sm">Receiver:</span>{' '}
+            <strong className="text-fuchsia-700 text-base">{receiverName}</strong>
           </div>
         </div>
 
+        {/* Amount Paid */}
         <div>
-          <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+          <label className="block text-xs font-extrabold text-slate-200 uppercase tracking-[0.12em] mb-2">
             Amount Paid ({currency}) *
           </label>
+
           <div className="relative">
             <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 font-bold text-sm">
               {currency}
             </span>
+
             <input
               type="number"
               step="0.01"
@@ -87,25 +94,29 @@ export const ReportPaymentModal: React.FC<ReportPaymentModalProps> = ({
               required
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
-              className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-8 pr-3.5 py-2.5 text-sm font-bold text-slate-900 focus:outline-hidden focus:border-indigo-600"
+              className="w-full bg-white border-2 border-slate-200 rounded-2xl pl-9 pr-3.5 py-3 text-sm font-extrabold text-slate-900 shadow-sm focus:outline-none focus:border-violet-500 focus:ring-4 focus:ring-violet-500/15 transition-all"
             />
           </div>
+
           {parseFloat(amount) < suggestedAmount && (
             <p className="text-[11px] text-amber-600 mt-1">
-              Partial payment: will leave {currency}{(suggestedAmount - parseFloat(amount)).toFixed(2)} remaining.
+              Partial payment: will leave {currency}
+              {(suggestedAmount - parseFloat(amount)).toFixed(2)} remaining.
             </p>
           )}
         </div>
 
+        {/* Payment Channel */}
         <div>
-          <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
-            <CreditCard className="w-3.5 h-3.5 text-slate-400" />
+          <label className="block text-xs font-bold text-slate-200 uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+           
             Payment Channel
           </label>
+
           <select
             value={method}
             onChange={(e) => setMethod(e.target.value)}
-            className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-hidden focus:border-indigo-600"
+            className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/15"
           >
             <option value="UPI (Google Pay / PhonePe / Paytm)">UPI (Google Pay / PhonePe / Paytm)</option>
             <option value="Direct IMPS / NEFT Bank Transfer">Direct IMPS / NEFT Bank Transfer</option>
@@ -115,47 +126,52 @@ export const ReportPaymentModal: React.FC<ReportPaymentModalProps> = ({
           </select>
         </div>
 
+        {/* Transaction Reference */}
         <div>
-          <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
-            <Hash className="w-3.5 h-3.5 text-slate-400" />
+          <label className="block text-xs font-bold text-slate-200 uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+            
             Transaction Reference / UTR
           </label>
+
           <input
             type="text"
             value={refId}
             onChange={(e) => setRefId(e.target.value)}
             placeholder="e.g. UPI-1234567890"
-            className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-mono font-medium text-slate-900 focus:outline-hidden focus:border-indigo-600"
+            className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-mono font-medium text-slate-900 focus:outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/15"
           />
         </div>
 
+        {/* Optional Note */}
         <div>
-          <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
-            <FileText className="w-3.5 h-3.5 text-slate-400" />
+          <label className="block text-xs font-bold text-slate-200 uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+            
             Optional Note to Receiver
           </label>
+
           <input
             type="text"
             value={note}
             onChange={(e) => setNote(e.target.value)}
             placeholder="Sent via GPay to your phone number"
-            className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs font-medium text-slate-900 focus:outline-hidden focus:border-indigo-600"
+            className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs font-medium text-slate-900 focus:outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/15"
           />
         </div>
 
-        <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-100">
+        {/* Footer Buttons */}
+        <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-200">
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 text-xs font-semibold text-slate-600 hover:text-slate-900 rounded-xl transition-colors"
+            className="px-4 py-2 text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-700 rounded-xl transition-colors"
           >
             Cancel
           </button>
+
           <button
             type="submit"
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs transition-all"
-          >
-            <Send className="w-3.5 h-3.5" />
+className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-md shadow-indigo-500/20 transition-all"          >
+            <Send className="w-4 h-4" />
             Submit Payment Report
           </button>
         </div>

@@ -3,7 +3,7 @@ from uuid import UUID
 
 from fastapi import APIRouter, Depends, status, HTTPException
 from sqlalchemy.orm import Session
-
+from app.services.settlement_service import calculate_group_settlements
 from app.database import get_db
 from app.core.dependencies import get_current_user
 from app.models.user import User
@@ -22,15 +22,12 @@ from app.services.group_service import (
     get_user_groups,
     get_group_details,
     add_group_participant,
-)
-from app.services.group_service import (
-    create_group,
-    get_user_groups,
-    get_group_details,
-    add_group_participant,
     get_group_participants,
+    get_participant_response,
+    archive_group,
+    restore_group,
+    permanently_delete_group,
 )
-
 router = APIRouter(prefix="/groups", tags=["Groups"])
 
 
@@ -96,7 +93,10 @@ def get_group_details_api(
 
     return {
         **GroupResponse.model_validate(group).model_dump(),
-        "participants": group.participants,
+        "participants": [
+            get_participant_response(db, participant)
+            for participant in group.participants
+        ],
     }
 
 
@@ -112,12 +112,16 @@ def add_participant(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
-    return add_group_participant(
+    participant = add_group_participant(
         db=db,
         group_id=group_id,
         participant_data=participant_data,
         current_user=current_user,
     )
+
+    return get_participant_response(db, participant)
+
+
 # GET /groups/{group_id}/participants
 @router.get(
     "/{group_id}/participants",
@@ -128,8 +132,72 @@ def get_group_participants_api(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
-    return get_group_participants(
+    participants = get_group_participants(
         db=db,
         group_id=group_id,
         current_user=current_user,
     )
+
+    return [
+        get_participant_response(db, participant)
+        for participant in participants
+    ]
+# GET /groups/{group_id}/settlements
+@router.get("/{group_id}/settlements")
+def get_group_settlements_api(
+    group_id: UUID,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    return calculate_group_settlements(
+        db=db,
+        group_id=group_id,
+        current_user=current_user,
+    )
+    
+# PATCH /groups/{group_id}/archive
+@router.patch(
+    "/{group_id}/archive",
+    response_model=GroupResponse,
+)
+def archive_group_api(
+    group_id: UUID,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    return archive_group(
+        db=db,
+        group_id=group_id,
+        current_user=current_user,
+    )
+
+
+# PATCH /groups/{group_id}/restore
+@router.patch(
+    "/{group_id}/restore",
+    response_model=GroupResponse,
+)
+def restore_group_api(
+    group_id: UUID,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    return restore_group(
+        db=db,
+        group_id=group_id,
+        current_user=current_user,
+    )
+    
+# DELETE /groups/{group_id} - Permanently delete a group
+@router.delete("/{group_id}")
+def delete_group_permanently(
+    group_id: UUID,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    return permanently_delete_group(
+        db=db,
+        group_id=group_id,
+        current_user=current_user,
+    )
+

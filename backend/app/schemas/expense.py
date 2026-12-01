@@ -1,10 +1,23 @@
 
 from decimal import Decimal
+from datetime import date, datetime
 from typing import Literal
 from uuid import UUID
-from datetime import datetime
 
 from pydantic import BaseModel, Field, ConfigDict, model_validator
+
+
+ExpenseCategory = Literal[
+    "Food",
+    "Accommodation",
+    "Transport",
+    "Shopping",
+    "Entertainment",
+    "Groceries",
+    "Utilities",
+    "Travel",
+    "Other",
+]
 
 
 class ExpenseSplitCreateRequest(BaseModel):
@@ -27,6 +40,10 @@ class ExpenseCreateRequest(BaseModel):
         decimal_places=2,
     )
 
+    category: ExpenseCategory = "Other"
+    expense_date: date
+    receipt_url: str | None = None
+
     paid_by_participant_id: UUID
 
     split_type: Literal["equal", "custom"]
@@ -35,7 +52,6 @@ class ExpenseCreateRequest(BaseModel):
 
     @model_validator(mode="after")
     def validate_splits(self):
-
         participant_ids = [
             split.participant_id for split in self.splits
         ]
@@ -83,6 +99,9 @@ class ExpenseResponse(BaseModel):
     description: str
     notes: str | None
     total_amount: Decimal
+    category: str
+    expense_date: date
+    receipt_url: str | None
     paid_by_participant_id: UUID
     created_by: UUID
     created_at: datetime

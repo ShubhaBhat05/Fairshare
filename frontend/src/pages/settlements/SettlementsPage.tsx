@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { SettlementStatus } from '../../types';
@@ -53,21 +54,42 @@ export const SettlementsPage: React.FC = () => {
     amount: number;
   }[] = [];
 
-  groups.forEach((grp) => {
-    const suggestions = getGroupSettlementSuggestions(grp.id);
-    suggestions.forEach((s) => {
-      allSuggestions.push({
-        groupId: grp.id,
-        groupName: grp.name,
-        currency: grp.currency,
-        fromId: s.fromId,
-        fromName: s.fromName,
-        toId: s.toId,
-        toName: s.toName,
-        amount: s.amount,
-      });
+  
+groups.forEach((grp) => {
+  const suggestions = getGroupSettlementSuggestions(grp.id);
+
+  suggestions.forEach((s) => {
+    // Find payments already reported for this exact transfer.
+    const alreadyReported = settlements
+      .filter(
+        (payment) =>
+          payment.groupId === grp.id &&
+          payment.payerId === s.fromId &&
+          payment.receiverId === s.toId &&
+          payment.status === 'REPORTED'
+      )
+      .reduce((total, payment) => total + payment.paidAmount, 0);
+
+    // Keep only the amount that has not yet been reported.
+    const remainingAmount = Number(
+      Math.max(0, s.amount - alreadyReported).toFixed(2)
+    );
+
+    // Do not show another report button if the full amount is reported.
+    if (remainingAmount <= 0.009) return;
+
+    allSuggestions.push({
+      groupId: grp.id,
+      groupName: grp.name,
+      currency: grp.currency,
+      fromId: s.fromId,
+      fromName: s.fromName,
+      toId: s.toId,
+      toName: s.toName,
+      amount: remainingAmount,
     });
   });
+});
 
   // Filter existing reported/recorded settlements
   const filteredSettlements = settlements.filter(
@@ -87,20 +109,15 @@ export const SettlementsPage: React.FC = () => {
       </div>
 
       {/* Section 1: Algorithmic Greedy Settlement Suggestions */}
-      <div className="bg-white p-6 sm:p-7 rounded-3xl border-2 border-slate-200 shadow-md space-y-4">
+      <div className="relative overflow-hidden p-6 sm:p-7 rounded-[32px] border border-white/80 bg-gradient-to-br from-[#bff7ed] via-[#ffe2cb] to-[#f7c8f5] shadow-[0_18px_45px_rgba(236,72,153,0.14)] space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3.5 border-b-2 border-slate-100">
           <div>
             <div className="flex items-center gap-2.5">
               <h2 className="text-lg font-black text-slate-950">
-                Recommended Greedy Settlement Paths
+                Pending Report Payments
               </h2>
-              <Badge variant="blue" size="sm">
-                Minimum Transactions
-              </Badge>
             </div>
-            <p className="text-xs text-slate-600 font-medium mt-1">
-              Deterministic matching algorithm cancels out circular debts across group members
-            </p>
+            
           </div>
         </div>
 
@@ -119,67 +136,85 @@ export const SettlementsPage: React.FC = () => {
               return (
                 <div
                   key={idx}
-                  className="p-5 rounded-2xl border-2 border-slate-200 bg-slate-50 flex flex-col justify-between gap-4 shadow-sm"
+                  className={`relative p-5 rounded-2xl border border-[#41577D] bg-gradient-to-br from-[#2C4268] via-[#243755] to-[#1D2D49] flex flex-col justify-between gap-4 shadow-[0_10px_30px_rgba(15,23,42,0.25)] hover:-translate-y-1 hover:shadow-[0_14px_35px_rgba(30,64,175,0.25)] transition-all duration-300 ${
+                    idx % 4 === 0
+                      ? 'border-t-4 border-t-amber-400'
+                      : idx % 4 === 1
+                      ? 'border-t-4 border-t-emerald-400'
+                      : idx % 4 === 2
+                      ? 'border-t-4 border-t-violet-400'
+                      : 'border-t-4 border-t-pink-400'
+                  }`}
                 >
                   <div className="flex items-center justify-between">
                     {/* Payer */}
-                    <div className="flex items-center gap-2.5">
+                    <div className="flex items-center gap-3">
                       <img
                         src={fromPart?.avatar}
                         alt={item.fromName}
-                        className="w-10 h-10 rounded-2xl object-cover ring-2 ring-blue-500/30"
+                        className="w-12 h-12 rounded-2xl object-cover ring-2 ring-blue-400/40"
                       />
                       <div>
-                        <span className="text-[10px] text-slate-500 block font-black uppercase">
+                        <span className="text-xs text-slate-300 block font-extrabold uppercase tracking-wider">
                           Debtor
                         </span>
-                        <span className="text-xs font-black text-slate-900">{item.fromName}</span>
+                        <span className="text-base sm:text-lg font-extrabold text-white">
+                          {item.fromName}
+                        </span>
                       </div>
                     </div>
 
-                    <ArrowRight className="w-4 h-4 text-slate-400 shrink-0" />
+                    <ArrowRight className="w-5 h-5 text-slate-300 shrink-0" />
 
                     {/* Receiver */}
-                    <div className="flex items-center gap-2.5 text-right">
+                    <div className="flex items-center gap-3 text-right">
                       <div>
-                        <span className="text-[10px] text-slate-500 block font-black uppercase">
+                        <span className="text-xs text-slate-300 block font-extrabold uppercase tracking-wider">
                           Receiver
                         </span>
-                        <span className="text-xs font-black text-slate-900">{item.toName}</span>
+                        <span className="text-base sm:text-lg font-extrabold text-white">
+                          {item.toName}
+                        </span>
                       </div>
                       <img
                         src={toPart?.avatar}
                         alt={item.toName}
-                        className="w-10 h-10 rounded-2xl object-cover ring-2 ring-emerald-500/30"
+                        className="w-12 h-12 rounded-2xl object-cover ring-2 ring-emerald-400/40"
                       />
                     </div>
                   </div>
 
-                  <div className="pt-3 border-t-2 border-slate-200 flex items-center justify-between text-xs">
+                  <div className="pt-3 border-t-2 border-slate-400/40 flex items-center justify-between text-sm">
                     <div>
-                      <span className="text-[11px] text-slate-500 block font-bold">{item.groupName}</span>
-                      <strong className="text-blue-600 font-mono font-black text-base">
+                      <span className="text-sm text-slate-200 block font-bold">
+                        {item.groupName}
+                      </span>
+                      <strong className="text-blue-300 font-mono font-black text-xl sm:text-2xl">
                         {item.currency}{item.amount.toFixed(2)}
                       </strong>
                     </div>
 
-                    <button
-                      onClick={() =>
-                        setActiveReportModal({
-                          isOpen: true,
-                          groupId: item.groupId,
-                          payerId: item.fromId,
-                          payerName: item.fromName,
-                          receiverId: item.toId,
-                          receiverName: item.toName,
-                          suggestedAmount: item.amount,
-                          currency: item.currency,
-                        })
-                      }
-                      className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-black text-xs shadow-md shadow-blue-500/25 transition-all hover:scale-105"
-                    >
-                      Report Payment
-                    </button>
+                   
+{fromPart?.userId === currentUser.id && (
+  <button
+    onClick={() =>
+      setActiveReportModal({
+        isOpen: true,
+        groupId: item.groupId,
+        payerId: item.fromId,
+        payerName: item.fromName,
+        receiverId: item.toId,
+        receiverName: item.toName,
+        suggestedAmount: item.amount,
+        currency: item.currency,
+      })
+    }
+    className="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-sm shadow-md shadow-blue-500/25 transition-all hover:scale-105"
+  >
+    Report Payment
+  </button>
+)}
+
                   </div>
                 </div>
               );
@@ -188,8 +223,8 @@ export const SettlementsPage: React.FC = () => {
         )}
       </div>
 
-      {/* Section 2: Settlement Payment Records & Confirmation Workflow (Module 9) */}
-      <div className="bg-white p-6 sm:p-7 rounded-3xl border-2 border-slate-200 shadow-md space-y-4">
+      {/* Section 2: Settlement Payment Records & Confirmation Workflow */}
+      <div className="relative overflow-hidden p-6 sm:p-7 rounded-[32px] border border-white/80 bg-gradient-to-br from-[#bff7ed] via-[#ffe2cb] to-[#f7c8f5] shadow-[0_18px_45px_rgba(236,72,153,0.14)] space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3.5 border-b-2 border-slate-100">
           <div>
             <h2 className="text-lg font-black text-slate-950">
@@ -207,7 +242,9 @@ export const SettlementsPage: React.FC = () => {
                 key={st}
                 onClick={() => setFilterStatus(st)}
                 className={`px-3.5 py-1.5 rounded-lg transition-all ${
-                  filterStatus === st ? 'bg-blue-600 text-white shadow-sm' : 'text-slate-700 hover:text-slate-950'
+                  filterStatus === st
+                    ? 'bg-blue-600 text-white shadow-sm'
+                    : 'text-slate-700 hover:text-slate-950'
                 }`}
               >
                 {st === 'ALL' ? 'All' : st}
@@ -272,14 +309,13 @@ export const SettlementsPage: React.FC = () => {
                         </Badge>
                       </div>
 
-                      <div className="flex flex-wrap items-center gap-2.5 text-xs text-slate-600 font-medium mt-1">
-                        <span>Group: <strong>{grp?.name}</strong></span>
-                        <span>•</span>
+                      <div className="flex flex-wrap items-center gap-2.5 text-sm text-slate-800 font-semibold mt-1">
+                         <strong className="text-slate-950">{grp?.name}</strong>                        <span>•</span>
                         <span>Channel: <strong>{stl.paymentMethod}</strong></span>
                         {stl.referenceId && (
                           <>
                             <span>•</span>
-                            <span className="font-mono font-bold text-slate-800">Ref: {stl.referenceId}</span>
+                            <span className="font-mono font-extrabold text-slate-950">Ref: {stl.referenceId}</span>
                           </>
                         )}
                         {stl.proofNote && (
@@ -291,7 +327,7 @@ export const SettlementsPage: React.FC = () => {
                       </div>
 
                       {stl.disputeReason && (
-                        <p className="text-xs text-rose-700 font-bold mt-1.5 bg-rose-50 p-2 rounded-lg border border-rose-200">
+                        <p className="text-sm text-rose-900 font-extrabold mt-1.5 bg-rose-100 p-2.5 rounded-lg border border-rose-300">
                           Dispute flag: {stl.disputeReason}
                         </p>
                       )}

@@ -47,6 +47,17 @@ class Group(Base):
         nullable=True
     )
 
+    currency: Mapped[str] = mapped_column(
+        String(3),
+        default="INR",
+        nullable=False
+    )
+
+    banner_color: Mapped[str | None] = mapped_column(
+        Text,
+        nullable=True
+    )
+
     is_archived: Mapped[bool] = mapped_column(
         Boolean,
         default=False,
@@ -64,9 +75,10 @@ class Group(Base):
         server_default=func.now(),
         nullable=False
     )
+
     participants: Mapped[list["GroupParticipant"]] = relationship(
-    back_populates="group",
-    cascade="all, delete-orphan",
+        back_populates="group",
+        cascade="all, delete-orphan",
     )
 
 
@@ -142,6 +154,7 @@ class GroupParticipant(Base):
             name="uq_group_registered_user",
         ),
     )
+
     group: Mapped["Group"] = relationship(
         back_populates="participants"
     )
